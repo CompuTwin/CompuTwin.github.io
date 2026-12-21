@@ -12,3 +12,8 @@
 .quick .sources p code{font-size:.88em}
 @media(max-width:920px){.sources{margin-top:36px}}
 @media(max-width:380px){.sources label{font-size:13px;padding-inline:1%}}
+
+.quick .cli-help{margin-top:22px;font-size:1rem;color:var(--dim)}
+.sources .prompt b{margin:0}
+.sources .prompt button{font-size:14px}
+.sources .prompt-text code{font: .9em ui-monospace,"SFMono-Regular",Menlo,monospace;color:var(--mint);overflow-wrap:anywhere}

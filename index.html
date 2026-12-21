@@ -19,8 +19,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/style.css?v=stories1">
 <link rel="preload" href="/media/chassis.webp" as="image" fetchpriority="high">
-<script defer src="/tour.js?v=quickstart1"></script>
-<link rel="stylesheet" href="/hardware/start.css">
+<script defer src="/tour.js?v=quickstart2"></script>
+<link rel="stylesheet" href="/hardware/start.css?v=2">
 <link rel="stylesheet" href="/film.css?v=stories1">
 <script defer src="/film.js?v=stories1"></script>
 </head>
@@ -84,12 +84,13 @@
       <h2 id="get-started">Bring your own hardware.</h2>
       <p>Start with the computer you’re using. Give your coding agent a model of its CPU, caches and memory so it can check assumptions against your hardware.</p>
       <div class="cmd step"><div><span>Install CompuTwin</span><button type="button" aria-label="Copy install computwin command" data-copy-step>Copy</button></div><pre><code>brew install computwin/tap/computwin</code></pre></div>
-      <p>Run the import from your project folder. Your hardware model stays local. You can reuse it across coding agents.</p>
+      <p>Run the import once in your project folder. Your hardware model stays local and works across coding agents.</p>
       <div class="textlinks">
         <a class="inline" href="/computwin/learning/hardware/">Import guide →</a>
         <a class="inline" href="/computwin/learning/setup/#upgrade-the-preview">Upgrade the CLI</a>
         <a class="inline" href="/computwin/learning/setup/#build-the-current-cli">Linux setup</a>
       </div>
+      <p class="cli-help">Missing the import command? <a href="/computwin/learning/setup/#check-which-cli-runs">Check which CLI runs</a>.</p>
     </div>
     <fieldset class="sources">
       <legend>What do you want to import?</legend>
@@ -98,8 +99,11 @@
       <input id="csv" type="radio" name="source"><label for="csv">Cable sheet</label>
       <div class="machine">
         <div class="cmd step"><div><span>Import this Mac</span><button type="button" aria-label="Copy import this mac command" data-copy-step>Copy</button></div><pre><code>computwin import local</code></pre></div>
-        <p>Look for your CPU, memory and cache line size. The checked model is in <code>my-computer/host.graph</code>.</p>
-        <blockquote><b>Ask your coding agent</b>Read my-computer/design/host.json. Could two workers in this project write to the same cache line? Check the layout and suggest a benchmark.</blockquote>
+        <p>Already have <code>my-computer/host.graph</code>? Reuse it below.</p>
+        <blockquote class="step prompt">
+          <div><b>Ask your coding agent</b><button type="button" aria-label="Copy agent prompt" data-copy-step>Copy</button></div>
+          <span class="prompt-text">Find a performance bottleneck in this project. Run <code>computwin target brief my-computer/host.graph</code> and use a hardware fact to guide an optimization. Benchmark before and after. Verify that the results still match.</span>
+        </blockquote>
         <a class="watch" href="https://youtu.be/Fktzgq_a0Jo" data-film="Know your computer · Find false sharing on a Mac" aria-label="Watch “Find false sharing on a Mac”, 1 minute"><span>Find false sharing on a Mac</span><small>1:00</small></a>
       </div>
       <div class="cluster">

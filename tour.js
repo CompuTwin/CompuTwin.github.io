@@ -30,11 +30,12 @@ tabs.forEach(tab=>tab.addEventListener('click',()=>highlight(tab)))
 
 document.querySelectorAll('[data-copy-step]').forEach(button => {
   button.addEventListener('click', async () => {
-    const code = button.closest('.step').querySelector('code');
+    const code = button.closest('.step').querySelector('.prompt-text, code');
+    const isPrompt = code.classList.contains('prompt-text');
     const status = document.querySelector('.copy-status');
     try {
       await navigator.clipboard.writeText(code.textContent);
-      status.textContent = 'Commands copied.';
+      status.textContent = isPrompt ? 'Prompt copied.' : 'Command copied.';
       button.textContent = 'Copied';
     } catch {
       const range = document.createRange();
@@ -42,7 +43,7 @@ document.querySelectorAll('[data-copy-step]').forEach(button => {
       const selection = window.getSelection();
       selection.removeAllRanges();
       selection.addRange(range);
-      status.textContent = 'Commands selected. Use your keyboard to copy.';
+      status.textContent = (isPrompt ? 'Prompt' : 'Command') + ' selected. Use your keyboard to copy.';
       button.textContent = 'Press ⌘C';
     }
     setTimeout(() => { button.textContent = 'Copy'; status.textContent = ''; }, 3200);
