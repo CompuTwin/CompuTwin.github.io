@@ -17,9 +17,9 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="An open compute chassis in a row of server racks.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/style.css?v=quickstart1">
 <link rel="preload" href="/media/chassis.webp" as="image" fetchpriority="high">
-<script defer src="/tour.js"></script>
+<script defer src="/tour.js?v=quickstart1"></script>
 </head>
 <body>
 <header class="bounds">
@@ -37,8 +37,8 @@
         <h1>Your agent knows the code.<br><em>Show it the hardware.</em></h1>
         <p>CompuTwin models how your hardware connects, from a single chip to a data center. Every coding agent can query the same model as it writes code.</p>
         <div class="actions">
-          <a class="cta" href="#examples">Explore examples <span aria-hidden="true">→</span></a>
-          <a class="plain" href="/computwin/">Read the docs <span aria-hidden="true">↗</span></a>
+          <a class="cta" href="#get-started">Get started <span aria-hidden="true">→</span></a>
+          <a class="plain" href="#examples">Explore examples <span aria-hidden="true">↗</span></a>
         </div>
       </div>
       <figure class="tour" aria-label="Explore a modeled data center">
@@ -57,6 +57,31 @@
           <p id="fact" aria-live="polite">A compute chassis slides out of Rack 04.</p>
         </figcaption>
       </figure>
+    </div>
+  </section>
+  <section class="bounds reason quick" aria-labelledby="get-started">
+    <div>
+      <div class="overline">Quick start · Apple Silicon</div>
+      <h2 id="get-started">Trace your first connection.</h2>
+      <p>Install the prebuilt CLI with <a href="https://brew.sh/">Homebrew</a> on macOS 14 or later. The preview includes a two-board design, so you can start without a source checkout or a Rust compiler.</p>
+      <div class="textlinks">
+        <a class="inline" href="/computwin/learning/setup/">Linux or source setup <span aria-hidden="true">→</span></a>
+        <a class="inline" href="https://github.com/CompuTwin/computwin/releases/tag/v0.2.0-preview.1">Release notes</a>
+      </div>
+    </div>
+    <div>
+      <div class="cmd step"><div><span>1. Install the CLI</span><button type="button" aria-label="Copy install command" data-copy-step>Copy</button></div><pre><code>brew install computwin/tap/computwin</code></pre></div>
+      <div class="cmd step"><div><span>2. Trace a signal</span><button type="button" aria-label="Copy trace commands" data-copy-step>Copy</button></div><pre><code>ct="$(brew --prefix computwin)"
+board="$ct/share/computwin/examples/designs/xiao-uart-cluster"
+graph="$(mktemp -d)/carrier.graph"
+"$ct/bin/computwin" build \
+  "$board/design.v" \
+  --require-checked -o "$graph"
+"$ct/bin/computwin" trace "$graph" \
+  --from carrier/host/tx1 \
+  --to 'carrier/sockets[1]/node/D7'</code></pre></div>
+      <p>Look for <code>rx_trace</code>. Host channel 1 reaches pin D7 on the second board. <a href="/computwin/learning/coding-agent/#trace-a-byte-on-a-circuit-board">Trace the reply with your coding agent →</a></p>
+      <span class="copy-status" role="status"></span>
     </div>
   </section>
   <section class="bounds reason circuit" aria-labelledby="model">

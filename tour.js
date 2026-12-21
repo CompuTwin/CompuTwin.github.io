@@ -27,3 +27,24 @@ function highlight(tab){
 }
 tabs.forEach(tab=>tab.addEventListener('click',()=>highlight(tab)))
 
+
+document.querySelectorAll('[data-copy-step]').forEach(button => {
+  button.addEventListener('click', async () => {
+    const code = button.closest('.step').querySelector('code');
+    const status = document.querySelector('.copy-status');
+    try {
+      await navigator.clipboard.writeText(code.textContent);
+      status.textContent = 'Commands copied.';
+      button.textContent = 'Copied';
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(code);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      status.textContent = 'Commands selected. Use your keyboard to copy.';
+      button.textContent = 'Press ⌘C';
+    }
+    setTimeout(() => { button.textContent = 'Copy'; status.textContent = ''; }, 3200);
+  });
+});
