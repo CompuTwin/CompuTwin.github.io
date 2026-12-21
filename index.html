@@ -35,7 +35,7 @@
     <div class="bounds hero-body">
       <div class="intro">
         <h1>Your agent knows the code.<br><em>Show it the hardware.</em></h1>
-        <p>From a single chip to a whole data center, CompuTwin models how your hardware connects. Your coding agent can query that model as it writes code.</p>
+        <p>CompuTwin models how your hardware connects, from a single chip to a data center. Every coding agent can query the same model as it writes code.</p>
         <div class="actions">
           <a class="cta" href="#examples">Explore examples <span aria-hidden="true">→</span></a>
           <a class="plain" href="/computwin/">Read the docs <span aria-hidden="true">↗</span></a>
@@ -81,6 +81,7 @@
       <a href="/examples/#kernel"><span>GPU kernel</span><strong>How can one extra column help 32 threads?</strong><span aria-hidden="true">→</span></a>
       <a href="/examples/#numa"><span>CPU sockets</span><strong>Which tasks should share a socket?</strong><span aria-hidden="true">→</span></a>
       <a href="/examples/#signal"><span>Hardware design</span><strong>Which chips lose power when a component fails?</strong><span aria-hidden="true">→</span></a>
+      <a href="/examples/#shared"><span>Shared model</span><strong>What do three coding agents learn from one cable change?</strong><span aria-hidden="true">→</span></a>
       <a href="/examples/#inference"><span>LLM inference</span><strong>Will a 405B language model fit on two GPUs?</strong><span aria-hidden="true">→</span></a>
       <a href="/examples/#training"><span>LLM training</span><strong>Which eight GPUs should train together?</strong><span aria-hidden="true">→</span></a>
       <a href="/examples/#outage"><span>Rack failure</span><strong>Where can a 64-GPU job run if a rack fails?</strong><span aria-hidden="true">→</span></a>
@@ -89,11 +90,11 @@
   <section class="bounds reason how" aria-labelledby="begin">
     <div>
       <div class="overline">From design to code</div>
-      <h2 id="begin">One hardware model. Many ways to use it.</h2>
+      <h2 id="begin">One hardware model for every coding agent.</h2>
     </div>
     <div>
       <p>Describe the parts and connections in structural Verilog. Add hardware specifications and Tcl constraints. CompuTwin checks the design and saves a model your team can query, whether the target is a microcontroller, a workstation or a cluster.</p>
-      <p>Your agent can trace a signal, find out which GPUs share a network or check which chips would lose power together. When the wiring or the available hardware changes, update the model so the agent can adapt the code.</p>
+      <p>Maintain the design in one place. Your firmware agent can look up a pin while another agent traces network paths or checks which chips share a power supply. When the wiring changes, edit the design once, rebuild the model and share the update.</p>
       <div class="cmd"><div>Inspect the example carrier board</div><pre><code>computwin target brief carrier.graph</code></pre></div>
       <div class="textlinks">
         <a class="inline" href="/computwin/learning/coding-agent/#trace-a-byte-on-a-circuit-board">Try it with your agent <span aria-hidden="true">→</span></a>
