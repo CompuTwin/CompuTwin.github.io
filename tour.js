@@ -1,0 +1,29 @@
+'use strict'
+const points = {
+  site:['One design for 1,152 GPUs.','Exterior of the modeled data center.'],
+  hall:['Two rows hold 16 compute racks.','The hall opens to reveal two rows of equipment.'],
+  rack:['Rack 04 connects 72 GPUs over NVLink.','A row of populated racks labeled 02 through 06.'],
+  chassis:['A compute chassis slides out of Rack 04.','A compute chassis extends from Rack 04, exposing the board.'],
+  board:['Four GPUs share this motherboard.','An illustrative motherboard with four GPU packages.'],
+  gpu:['Each GPU has a place in the model.','Close view of an illustrative GPU die.']
+}
+const photo = document.getElementById('photo')
+const note = document.getElementById('fact')
+const tabs = [...document.querySelectorAll('[data-level]')]
+let current='chassis'
+function highlight(tab){
+  const id=tab.dataset.level
+  current=id
+  for(const button of tabs)button.setAttribute('aria-pressed',String(tab===button))
+  const next=new Image()
+  next.onload=()=>{
+    if(current!==id)return
+    photo.src=next.src
+    photo.alt=points[id][1]
+    note.textContent=points[id][0]
+    if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&photo.animate)photo.animate([{opacity:.72},{opacity:1}],{duration:240,easing:'ease-out'})
+  }
+  next.src='/media/'+id+'.webp'
+}
+tabs.forEach(tab=>tab.addEventListener('click',()=>highlight(tab)))
+

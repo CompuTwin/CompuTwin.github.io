@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CompuTwin · Hardware models for coding agents</title>
+<meta name="description" content="Give your coding agent a physical model of the hardware. Explore a rack failure, LLM inference and training, GPU memory and CPU placement in CompuTwin.">
+<meta name="theme-color" content="#06111c">
+<link rel="canonical" href="https://computwin.org/">
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://computwin.org/">
+<meta property="og:title" content="CompuTwin · Model the machine. Optimize the code.">
+<meta property="og:description" content="See what a coding agent can change when it knows how your hardware connects.">
+<meta property="og:image" content="https://computwin.org/media/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="An open compute chassis in a row of server racks.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/style.css">
+<link rel="preload" href="/media/chassis.webp" as="image" fetchpriority="high">
+<script defer src="/tour.js"></script>
+</head>
+<body>
+<header class="bounds">
+  <a class="brand" href="/" aria-label="CompuTwin home"><img src="/mark.svg" height="29" width="26" alt="">CompuTwin</a>
+  <nav aria-label="Primary">
+    <a href="#examples">Examples</a>
+    <a href="/computwin/">Docs</a>
+    <a href="#source">Source</a>
+  </nav>
+</header>
+<main>
+  <section class="hero">
+    <div class="bounds hero-body">
+      <div class="intro">
+        <h1>Your agent knows the code.<br><em>Show it the hardware.</em></h1>
+        <p>A coding agent can scan one server again and again and still miss how the GPUs connect. CompuTwin gives it a physical model to query as it writes code.</p>
+        <div class="actions">
+          <a class="cta" href="/examples/#outage">Simulate a rack failure <span aria-hidden="true">→</span></a>
+          <a class="plain" href="/computwin/">Read the docs <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <figure class="tour" aria-label="Explore a modeled data center">
+        <div class="picture">
+          <img width="1400" height="1050" fetchpriority="high" id="photo" alt="A compute chassis slides out of Rack 04 to reveal a board with four GPUs." src="/media/chassis.webp">
+        </div>
+        <figcaption>
+          <div class="levels" id="levels" role="group" aria-label="View a different level of the model">
+            <button aria-pressed="false" data-level="site">Site</button>
+            <button aria-pressed="false" data-level="hall">Hall</button>
+            <button aria-pressed="false" data-level="rack">Rack</button>
+            <button aria-pressed="true" data-level="chassis">Chassis</button>
+            <button aria-pressed="false" data-level="board">Board</button>
+            <button aria-pressed="false" data-level="gpu">GPU</button>
+          </div>
+          <p id="fact" aria-live="polite">A compute chassis slides out of Rack 04.</p>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+  <section class="bounds reason" aria-labelledby="model">
+    <div>
+      <div class="overline">One physical model</div>
+      <h2 id="model">When a rack goes offline, the code needs a new plan.</h2>
+    </div>
+    <div>
+      <p>Imagine a training job that needs 64 GPUs in groups of eight. A rack fails. Two other racks have 32 free GPUs each. Alternating between them splits every group across the network.</p>
+      <p>Update the hardware model and the agent can check which GPUs share fast links. Now it can change the placement code to keep four whole groups in each rack.</p>
+      <a class="inline" href="/examples/#outage">Compare the two placements <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+  <section class="bounds cases" aria-labelledby="examples">
+    <div class="overline">Interactive examples</div>
+    <h2 id="examples">What would your agent change?</h2>
+    <p>Try the decisions in your browser. Each example uses a saved hardware model and runs locally.</p>
+    <div class="links">
+      <a href="/examples/#inference"><span>LLM inference</span><strong>Will a 405B language model fit on two GPUs?</strong><span aria-hidden="true">→</span></a>
+      <a href="/examples/#training"><span>LLM training</span><strong>Which eight GPUs should train together?</strong><span aria-hidden="true">→</span></a>
+      <a href="/examples/#kernel"><span>GPU kernel</span><strong>Why would one extra column help 32 threads?</strong><span aria-hidden="true">→</span></a>
+      <a href="/examples/#numa"><span>NUMA placement</span><strong>How much data has to cross CPU sockets?</strong><span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+  <section class="bounds reason how" aria-labelledby="begin">
+    <div>
+      <div class="overline">From design to code</div>
+      <h2 id="begin">Model it once. Query it as you code.</h2>
+    </div>
+    <div>
+      <p>Describe a system in structural Verilog, supply hardware facts and add Tcl constraints. CompuTwin builds a checked hardware model that engineers and coding agents can inspect.</p>
+      <div class="cmd"><div>Read a saved system model</div><pre><code>computwin target brief hall.graph</code></pre></div>
+      <div class="textlinks">
+        <a class="inline" href="/computwin/learning/coding-agent/">Use a coding agent <span aria-hidden="true">→</span></a>
+        <a class="inline" href="/computwin/learning/getting-started/">Build a system <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+  <section class="bounds reason release" aria-labelledby="source">
+    <div>
+      <div class="overline">Source code</div>
+      <h2 id="source">Open-source licensing</h2>
+    </div>
+    <div>
+      <p>CompuTwin is licensed under MIT or Apache 2.0, at your choice. The project source is being reviewed for public release. You can already explore the examples and read the guide.</p>
+      <div class="textlinks">
+        <a class="inline" href="/LICENSE-MIT.txt">MIT license</a>
+        <a class="inline" href="/LICENSE-APACHE.txt">Apache 2.0 license</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="bounds">
+  <a class="brand" href="/"><img src="/mark.svg" height="23" width="21" alt="">CompuTwin</a>
+  <p>Model the machine. <em>Optimize the code.</em></p>
+</footer>
+</body>
+</html>

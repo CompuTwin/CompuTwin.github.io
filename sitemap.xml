@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://computwin.org/</loc></url>
+  <url><loc>https://computwin.org/examples/</loc></url>
+  <url><loc>https://computwin.org/computwin/</loc></url>
+  <url><loc>https://computwin.org/computwin/dsl/</loc></url>
+  <url><loc>https://computwin.org/computwin/dsl/constraints/</loc></url>
+  <url><loc>https://computwin.org/computwin/dsl/engine/</loc></url>
+  <url><loc>https://computwin.org/computwin/dsl/system-model/</loc></url>
+  <url><loc>https://computwin.org/computwin/dsl/verilog/</loc></url>
+  <url><loc>https://computwin.org/computwin/dsl/walkthrough/</loc></url>
+  <url><loc>https://computwin.org/computwin/learning/coding-agent/</loc></url>
+  <url><loc>https://computwin.org/computwin/learning/getting-started/</loc></url>
+  <url><loc>https://computwin.org/computwin/learning/rank-placement/</loc></url>
+  <url><loc>https://computwin.org/computwin/learning/reference-map/</loc></url>
+  <url><loc>https://computwin.org/computwin/learning/setup/</loc></url>
+  <url><loc>https://computwin.org/computwin/samples/</loc></url>
+  <url><loc>https://computwin.org/computwin/samples/ai-gpu/</loc></url>
+  <url><loc>https://computwin.org/computwin/samples/customer-evals/</loc></url>
+  <url><loc>https://computwin.org/computwin/samples/cutsheets/</loc></url>
+  <url><loc>https://computwin.org/computwin/samples/datacenter-scale/</loc></url>
+  <url><loc>https://computwin.org/computwin/samples/topologies-wiring/</loc></url>
+</urlset>
