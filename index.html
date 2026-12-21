@@ -66,8 +66,8 @@
     <div>
       <div class="overline">Board firmware</div>
       <h2 id="model">Which pin receives the signal?</h2>
-      <p>A coding agent can scan a host again and again and still miss the copper trace that leads to a circuit board. Without the wiring, it has to guess which channel to use.</p>
-      <p>These two boards are identical. Follow the trace to the second one and see which pins the firmware uses to receive a byte and send it back.</p>
+      <p>Your coding agent can see two serial ports. It may have no idea which one reaches the board you want. The answer is in the copper traces on the carrier.</p>
+      <p>Follow a trace to the second board and see which pins the firmware uses to receive a byte and send one back.</p>
       <a class="inline" href="/examples/#board">Trace the circuit board <span aria-hidden="true">→</span></a>
     </div>
   </section>
@@ -93,7 +93,7 @@
     </div>
     <div>
       <p>Describe the parts and connections in structural Verilog. Add hardware specifications and Tcl constraints. CompuTwin checks the design and saves a model your team can query, whether the target is a microcontroller, a workstation or a cluster.</p>
-      <p>When a board revision moves a signal or a rack goes offline, update the model. Your agent can check what changed before it edits the code.</p>
+      <p>Your agent can trace a signal, find out which GPUs share a network or check which chips would lose power together. When the wiring or the available hardware changes, update the model so the agent can adapt the code.</p>
       <div class="cmd"><div>Inspect the example carrier board</div><pre><code>computwin target brief carrier.graph</code></pre></div>
       <div class="textlinks">
         <a class="inline" href="/computwin/learning/coding-agent/#trace-a-byte-on-a-circuit-board">Try it with your agent <span aria-hidden="true">→</span></a>

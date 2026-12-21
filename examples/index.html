@@ -304,13 +304,13 @@ const titles={
  'Power path','CLI','Computed from the site-to-die reference design. The power path runs from a supply through a rack PDU, a server power supply and a board regulator to the die. The two failures are independent simulations on the saved model. The drawing leaves out the server supplies and uses VR for voltage regulator.'],
 
  outage:['64-GPU training job','What if a rack fails?',
- 'Eight groups of eight GPUs share a rack. Take it offline and try two ways to place the job on the same 64 remaining GPUs.',
+ 'The GPUs in this rack share a network and a fault domain. Take the rack offline and compare two ways to place the same 64-GPU job.',
  'Placement logic','Python','The hardware model contains 16 GB200 compute racks with 72 GPUs each. This scenario removes all 72 GPUs in Rack 04 and reserves 32 GPUs each on Racks 03 and 05 for the job. CompuTwin supplied the inventory and connection map. The example changes a proposed assignment. It does not migrate a live job. Other training traffic may still cross racks.'],
  inference:['LLM inference','Will this language model fit?',
  'Serve a 405-billion-parameter language model. Choose how many GPUs share one copy, then compare the memory each needs with its 288 GB budget.',
  'Tensor parallelism','CLI option','This example uses a Vera Rubin NVL72 hardware model. The workload has eight concurrent sequences of 8,192 tokens, two bytes per weight and two bytes per cache element. The estimate includes modeled overhead. GB are decimal. An estimate within budget still needs a serving benchmark.'],
  training:['70B language model training','Which GPUs should train together?',
- 'A group of eight GPUs exchanges data as it trains. Compare two placements, then see how a coding agent can arrange all 144 GPUs.',
+ 'GPUs in a training group exchange data. Place them in one rack or split them across the shared network, then try all 144 GPUs.',
  'GPUs per rack','Placement','The first view illustrates a possible split of one tensor-parallel group. The full plan uses two 72-GPU racks with a separate NVLink domain in each. Each domain contains nine whole groups of eight GPUs. Data-parallel synchronization can still use the network between racks.'],
  kernel:['GPU matrix transpose','What can one extra column change?',
  'Thirty-two threads read one column of an array. Change the space between rows to see where each read lands in shared memory.',
@@ -376,10 +376,10 @@ function showOutage(n){
  ['signal','Power','M14 2L4 14h7l-1 8 10-12h-7l1-8z'],'Original plan','Simulated failure','Alternate GPUs','Keep groups together']
  const heads=['64 GPUs in one rack','64 GPUs need a new home','All 8 groups split','64 GPUs. No split groups.']
  const brief=[
- 'All eight groups can use the fast links inside Rack 04.',
- 'The job loses its rack. Racks 03 and 05 each have 32 free GPUs, just enough to restart the job.',
- 'Each group now has four GPUs in each rack. Every group has to send data between racks.',
- 'The agent changes the assignment code. Each rack now has four whole groups. The same 64 GPUs do the work.'
+ 'All eight groups use NVLink in Rack 04. A single rack failure would affect every group.',
+ 'All 72 GPUs in Rack 04 are offline. Racks 03 and 05 each have 32 GPUs free.',
+ 'Each group splits four GPUs per rack. All eight groups must exchange data over the shared network between racks.',
+ 'The agent changes the code. Each rack gets four whole groups, so each group can use its local NVLink network.'
  ]
  const snippets=[['plan = keep_groups_local(rack_04)'],['free = {"03": gpus_03[:32],','        "05": gpus_05[:32]}'],['plan = round_robin(free)'],['− plan = round_robin(free)','+ plan = keep_groups_local(free)']]
  const pics=ids.map(id=>{
