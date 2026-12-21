@@ -12,8 +12,25 @@
 .hardware .picture img{width:100%;height:100%;inset:0;border-radius:16px;mask-image:none}
 @media(min-width:921px){.hero-body{grid-template-columns:42% 54%;gap:4%;min-height:0;padding-block:clamp(64px,7vw,120px)}.intro h1{font-size:clamp(44px,4.6vw,76px)}.hardware{padding-block:5vw}}
 @media(max-width:920px){.film-link{margin-top:32px}.hardware .picture{aspect-ratio:4/3}}
-#film{background:#06151e;color:#fff;border:1px solid #264453;border-radius:14px;padding:0;width:min(94vw,140svh,1250px);max-width:none;margin:auto}
+#film{background:#06151e;color:#fff;border:1px solid #264453;border-radius:14px;padding:0;width:min(94vw,calc((100svh - 100px) * 16 / 9),1250px);max-width:none;margin:auto;max-height:96svh}
 #film::backdrop{background:#020a11e8}
 #film .film-top{display:flex;align-items:center;justify-content:space-between;padding:.4rem .6rem .4rem 1rem;font-size:clamp(.86rem,2vw,1.1rem);font-weight:600}
 #film button{margin:0;padding:0;width:44px;height:44px;cursor:pointer;color:var(--mint);border:0;background:transparent;font:400 1.8rem/1 sans-serif}
 #film :is(iframe,video){display:block;width:100%;aspect-ratio:16/9;border:0}
+.watch{display:inline-flex;align-items:center;gap:.63em;min-height:44px;max-width:100%;color:var(--mint);font-size:clamp(15px,1.18vw,17px);font-weight:550;line-height:1.35;justify-self:start}
+.watch::before{content:"";width:1.5em;height:1.5em;flex:none;border-radius:50%;background:var(--mint);clip-path:polygon(0 0,0 100%,100% 100%,100% 0,0 0,40% 27%,80% 50%,40% 73%,40% 27%)}
+.watch small{font-size:.86em;letter-spacing:0;font-variant-numeric:tabular-nums;color:var(--dim);font-weight:500}
+.watch:hover,.watch:focus-visible{color:var(--white)}
+.watch:hover span{text-decoration:underline;text-underline-offset:4px}
+.tour-films{margin-top:22px;display:grid;gap:2px}
+.machine .watch{margin-top:14px}
+.circuit .watch{margin-top:26px}
+.how .watch{margin-top:22px}
+@media(min-width:921px){.story .watch{justify-self:stretch}.story .watch small{margin-left:auto}}
+.story .watch{padding-left:clamp(14px,1.6vw,24px);border-left:1px solid var(--line)}
+#film .film-top{gap:10px}
+#film .film-top a{margin-left:auto;font-size:.875rem;color:var(--mint);white-space:nowrap;display:flex;align-items:center;gap:5px;min-height:44px}
+#film button{flex:none}
+@media(max-width:920px){.story .watch{border-left:0;padding-left:0}.tour-films{margin-top:14px}.how .watch{margin:0 0 16px}.how h2{margin-bottom:10px}}
+@media(max-width:590px){.circuit .watch{margin-top:19px}}
+@media(max-width:520px){#film .film-top{padding-left:.7rem;padding-right:.2rem;gap:6px}#film .film-top a{font-size:.8rem}}

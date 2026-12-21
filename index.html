@@ -17,12 +17,12 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="An open compute chassis in a row of server racks.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/style.css?v=quickstart1">
+<link rel="stylesheet" href="/style.css?v=stories1">
 <link rel="preload" href="/media/chassis.webp" as="image" fetchpriority="high">
 <script defer src="/tour.js?v=quickstart1"></script>
 <link rel="stylesheet" href="/hardware/start.css">
-<link rel="stylesheet" href="/film.css?v=hero1">
-<script defer src="/film.js"></script>
+<link rel="stylesheet" href="/film.css?v=stories1">
+<script defer src="/film.js?v=stories1"></script>
 </head>
 <body>
 <header class="bounds">
@@ -44,7 +44,7 @@
           <a class="plain" href="#tour">Explore the hardware <span aria-hidden="true">↓</span></a>
         </div>
       </div>
-      <a class="film-link" href="https://youtu.be/-j7nF7nXoC0" aria-label="Watch the CompuTwin overview, 1 minute 30 seconds" aria-haspopup="dialog">
+      <a class="film-link" href="https://youtu.be/-j7nF7nXoC0" aria-label="Watch the CompuTwin overview, 1 minute 30 seconds" data-film="Model your machine. Optimize the code.">
         <img src="/media/gpu.webp" width="1400" height="1050" alt="" fetchpriority="high">
         <span class="play"><svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M9 5Q9 3 11 4L29 15Q31 16 29 17L11 28Q9 29 9 27Z"/></svg></span>
         <span class="film-caption">Watch the film <small>1:30</small></span>
@@ -56,6 +56,10 @@
       <div class="overline">Interactive tour</div>
       <h2 id="tour">From a data center to a single GPU.</h2>
       <p>Follow the connections your coding agent can query. Select a level to see how GPUs share a board and how NVLink connects them across a rack.</p>
+      <div class="tour-films">
+        <a class="watch" href="https://youtu.be/J8JAsWmiYMg" data-film="From a data hall to a GPU" aria-label="Watch the hardware tour, 1 minute"><span>Watch the hardware tour</span><small>1:00</small></a>
+        <a class="watch" href="https://youtu.be/4JRoRzOUemQ" data-film="Can 16 inference racks run on 1.5 MW?" aria-label="Watch “Can 16 racks run on 1.5 MW?”, 1 minute"><span>Can 16 racks run on 1.5 MW?</span><small>1:00</small></a>
+      </div>
     </div>
       <figure class="tour" aria-label="Explore a modeled data center">
         <div class="picture">
@@ -95,6 +99,7 @@
         <div class="cmd step"><div><span>Import this Mac</span><button type="button" aria-label="Copy import this mac command" data-copy-step>Copy</button></div><pre><code>python3 ~/Downloads/computwin.pyz</code></pre></div>
         <p>Look for the cache line size in the output. CompuTwin saves the measurements in <code>my-computer/design/host.json</code> and the checked model in <code>my-computer/host.graph</code>.</p>
         <blockquote><b>Ask your coding agent</b>Read my-computer/design/host.json. Could two threads in this project be writing to the same cache line? Show me where and suggest a benchmark.</blockquote>
+        <a class="watch" href="https://youtu.be/Fktzgq_a0Jo" data-film="Know your computer · Find false sharing on a Mac" aria-label="Watch “Find false sharing on a Mac”, 1 minute"><span>Find false sharing on a Mac</span><small>1:00</small></a>
       </div>
       <div class="cluster">
         <div class="cmd step"><div><span>Preview Linux nodes</span><button type="button" aria-label="Copy preview linux nodes command" data-copy-step>Copy</button></div><pre><code>python3 ~/Downloads/computwin.pyz kubernetes -l kubernetes.io/os=linux</code></pre></div>
@@ -119,29 +124,59 @@
       <h2 id="model">Which pin receives the signal?</h2>
       <p>Your coding agent can see two serial ports. It may have no idea which one reaches the board you want. The answer is in the copper traces on the carrier.</p>
       <p>Follow a trace to the second board and see which pins the firmware uses to receive a byte and send one back.</p>
-      <a class="inline" href="/examples/#board">Trace the circuit board <span aria-hidden="true">→</span></a>
+      <div class="textlinks">
+        <a class="inline" href="/examples/#board">Trace the circuit board <span aria-hidden="true">→</span></a>
+        <a class="watch" href="https://youtu.be/t17FZ2guRE8" data-film="Follow a byte across the circuit board" aria-label="Watch “Follow a byte”, 40 seconds"><span>Follow a byte</span><small>0:40</small></a>
+      </div>
     </div>
   </section>
   <section class="bounds cases" aria-labelledby="examples">
     <div class="overline">Interactive examples</div>
     <h2 id="examples">What are you building?</h2>
-    <p>Explore a design in your browser. Then run it locally or copy a task for your coding agent. <a href="/computwin/learning/runnable-examples/" class="inline">See all nine commands and prompts →</a></p>
+    <p>Choose a question to try an example, or watch a short film. You can run each example locally or copy a task for your coding agent.</p>
+    <a href="/computwin/learning/runnable-examples/" class="inline">See all nine commands and prompts →</a>
     <div class="links">
-      <a href="/examples/#board"><span>Circuit board</span><strong>Which pins should the firmware use?</strong><span aria-hidden="true">→</span></a>
-      <a href="/examples/#mesh"><span>RISC-V chip</span><strong>Can a core keep this write in local memory?</strong><span aria-hidden="true">→</span></a>
-      <a href="/examples/#kernel"><span>GPU kernel</span><strong>How can one extra column help 32 threads?</strong><span aria-hidden="true">→</span></a>
-      <a href="/examples/#numa"><span>CPU sockets</span><strong>Which tasks should share a socket?</strong><span aria-hidden="true">→</span></a>
-      <a href="/examples/#signal"><span>Hardware design</span><strong>Which chips lose power when a component fails?</strong><span aria-hidden="true">→</span></a>
-      <a href="/examples/#shared"><span>Shared model</span><strong>What do three coding agents learn from one cable change?</strong><span aria-hidden="true">→</span></a>
-      <a href="/examples/#inference"><span>LLM inference</span><strong>Will a 405B language model fit on two GPUs?</strong><span aria-hidden="true">→</span></a>
-      <a href="/examples/#training"><span>LLM training</span><strong>Which eight GPUs should train together?</strong><span aria-hidden="true">→</span></a>
-      <a href="/examples/#outage"><span>Rack failure</span><strong>Where can a 64-GPU job run if a rack fails?</strong><span aria-hidden="true">→</span></a>
+      <div class="story">
+        <a class="demo" href="/examples/#board"><span>Circuit board</span><strong>Which pins should the firmware use?</strong><span aria-hidden="true">→</span></a>
+        <a class="watch" href="https://youtu.be/t17FZ2guRE8" data-film="Follow a byte across the circuit board" aria-label="Watch “Follow a byte”, 40 seconds"><span>Follow a byte</span><small>0:40</small></a>
+      </div>
+      <div class="story">
+        <a class="demo" href="/examples/#mesh"><span>RISC-V chip</span><strong>Can a core keep this write in local memory?</strong><span aria-hidden="true">→</span></a>
+      </div>
+      <div class="story">
+        <a class="demo" href="/examples/#kernel"><span>GPU kernel</span><strong>How can one extra column help 32 threads?</strong><span aria-hidden="true">→</span></a>
+      </div>
+      <div class="story">
+        <a class="demo" href="/examples/#numa"><span>CPU sockets</span><strong>Which tasks should share a socket?</strong><span aria-hidden="true">→</span></a>
+        <a class="watch" href="https://youtu.be/K21Tzm7vP5A" data-film="Move a worker closer to its index" aria-label="Watch “Keep lookups local”, 1 minute"><span>Keep lookups local</span><small>1:00</small></a>
+      </div>
+      <div class="story">
+        <a class="demo" href="/examples/#signal"><span>Hardware design</span><strong>Which chips lose power when a component fails?</strong><span aria-hidden="true">→</span></a>
+        <a class="watch" href="https://youtu.be/4pd_MiqWiGw" data-film="From a Verilog port to a physical circuit" aria-label="Watch “Trace a Verilog signal”, 1 minute"><span>Trace a Verilog signal</span><small>1:00</small></a>
+      </div>
+      <div class="story">
+        <a class="demo" href="/examples/#shared"><span>Shared model</span><strong>What do three coding agents learn from one cable change?</strong><span aria-hidden="true">→</span></a>
+        <a class="watch" href="https://youtu.be/K6xiviH0xeo" data-film="One cable change, three coding agents" aria-label="Watch “One edit, three agents”, 48 seconds"><span>One edit, three agents</span><small>0:48</small></a>
+      </div>
+      <div class="story">
+        <a class="demo" href="/examples/#inference"><span>LLM inference</span><strong>Will a 405B language model fit on two GPUs?</strong><span aria-hidden="true">→</span></a>
+        <a class="watch" href="https://youtu.be/PqKyvX0n24Y" data-film="What vLLM can see · Two GPUs out of 72" aria-label="Watch “What vLLM can see”, 1 minute"><span>What vLLM can see</span><small>1:00</small></a>
+      </div>
+      <div class="story">
+        <a class="demo" href="/examples/#training"><span>LLM training</span><strong>Which eight GPUs should train together?</strong><span aria-hidden="true">→</span></a>
+        <a class="watch" href="https://youtu.be/J8JAsWmiYMg" data-film="Move a 64-GPU training job after a rack failure" aria-label="Watch “A 64-GPU training job”, 1 minute"><span>A 64-GPU training job</span><small>1:00</small></a>
+      </div>
+      <div class="story">
+        <a class="demo" href="/examples/#outage"><span>Rack failure</span><strong>Where can a 64-GPU job run if a rack fails?</strong><span aria-hidden="true">→</span></a>
+        <a class="watch" href="https://youtu.be/kTFbxm3snsg" data-film="A rack fails. Where can eight inference replicas run?" aria-label="Watch “Eight inference replicas”, 1 minute"><span>Eight inference replicas</span><small>1:00</small></a>
+      </div>
     </div>
   </section>
   <section class="bounds reason how" aria-labelledby="begin">
     <div>
       <div class="overline">From design to code</div>
       <h2 id="begin">One hardware model for every coding agent.</h2>
+      <a class="watch" href="https://youtu.be/K6xiviH0xeo" data-film="One cable change, three coding agents" aria-label="Watch “One edit, three agents”, 48 seconds"><span>One edit, three agents</span><small>0:48</small></a>
     </div>
     <div>
       <p>Describe the parts and connections in structural Verilog. Add hardware specifications and Tcl constraints. CompuTwin checks the design and saves a model your team can query, whether the target is a microcontroller, a workstation or a cluster.</p>
@@ -173,8 +208,8 @@
   <p>Model the machine. <em>Optimize the code.</em></p>
 </footer>
 <dialog id="film" aria-labelledby="film-title">
-  <div class="film-top"><span id="film-title">Model your machine. Optimize the code.</span><button type="button" aria-label="Close video">×</button></div>
-  <template><iframe title="CompuTwin overview" src="https://www.youtube-nocookie.com/embed/-j7nF7nXoC0?autoplay=1&amp;playsinline=1&amp;rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></template>
+  <div class="film-top"><span id="film-title"></span><a href="https://youtu.be/-j7nF7nXoC0" target="_blank" rel="noopener">YouTube <span aria-hidden="true">↗</span></a><button type="button" aria-label="Close video" autofocus>×</button></div>
+  <template><iframe allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></template>
 </dialog>
 </body>
 </html>

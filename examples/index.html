@@ -298,6 +298,13 @@ html:has(dialog[open]){overflow:hidden}
 .resources{gap:12px 20px;font-size:14px}
 .copy-result,#run-dialog .copy-result{color:var(--mint);font-size:14px;margin-top:10px}
 @media(max-width:395px){#run-dialog #run-command{font-size:12px;padding:10px}.action{font-size:14px;padding-inline:8px}.actions{gap:7px}#run-dialog .terminal .row{padding-left:9px}#run-dialog .terminal .row,.inline-copy{font-size:12px}}
+#films a:not([hidden]){display:flex;align-items:center;gap:8px;min-height:44px;width:fit-content;max-width:100%;font-size:15px;font-weight:550;color:var(--mint);line-height:1.35;text-decoration:none;letter-spacing:-.01em}
+#films a:first-of-type,#films a[hidden]+a:not([hidden]){margin-top:8px}
+#films a::before{content:"";flex:none;width:1.4em;height:1.4em;border-radius:50%;background:var(--mint);clip-path:polygon(0 0,0 100%,100% 100%,100% 0,0 0,40% 27%,80% 50%,40% 73%,40% 27%)}
+#films small{color:var(--dim);font-variant-numeric:tabular-nums;font-size:13px}
+#films a:hover{color:var(--text)}
+#films a:focus-visible{outline:3px solid var(--mint);outline-offset:3px;border-radius:4px}
+@media(max-width:545px){#films a:not([hidden]){font-size:14px;gap:6px}}
 </style>
 </head>
 <body>
@@ -310,7 +317,17 @@ html:has(dialog[open]){overflow:hidden}
 <nav aria-label="Choose an example" class="tabs" id="tabs"></nav>
 <main>
  <section class="editor" aria-label="Scenario">
-   <div class="intro"><div class="eyebrow" id="category"></div><h1 id="question"></h1><p class="lead" id="lead"></p></div>
+   <div class="intro"><div class="eyebrow" id="category"></div><h1 id="question"></h1><p class="lead" id="lead"></p>
+     <div id="films" role="group" aria-label="Watch on YouTube in a new tab">
+       <a data-for="board" hidden href="https://youtu.be/t17FZ2guRE8" rel="noopener noreferrer" target="_blank" aria-label="Watch “Follow a byte across the board” on YouTube in a new tab (0:40)">Follow a byte across the board <small>0:40</small><span aria-hidden="true">↗</span></a>
+       <a data-for="numa" hidden href="https://youtu.be/K21Tzm7vP5A" rel="noopener noreferrer" target="_blank" aria-label="Watch “Related film · A NUMA lookup” on YouTube in a new tab (1:00)">Related film · A NUMA lookup <small>1:00</small><span aria-hidden="true">↗</span></a>
+       <a data-for="signal" hidden href="https://youtu.be/4pd_MiqWiGw" rel="noopener noreferrer" target="_blank" aria-label="Watch “Trace a signal from pin to fiber” on YouTube in a new tab (1:00)">Trace a signal from pin to fiber <small>1:00</small><span aria-hidden="true">↗</span></a>
+       <a data-for="shared" hidden href="https://youtu.be/K6xiviH0xeo" rel="noopener noreferrer" target="_blank" aria-label="Watch “One cable change, three agents” on YouTube in a new tab (0:48)">One cable change, three agents <small>0:48</small><span aria-hidden="true">↗</span></a>
+       <a data-for="inference" hidden href="https://youtu.be/PqKyvX0n24Y" rel="noopener noreferrer" target="_blank" aria-label="Watch “Related film · What vLLM can see” on YouTube in a new tab (1:00)">Related film · What vLLM can see <small>1:00</small><span aria-hidden="true">↗</span></a>
+       <a data-for="training outage" hidden href="https://youtu.be/J8JAsWmiYMg" rel="noopener noreferrer" target="_blank" aria-label="Watch “Move a 64-GPU training job” on YouTube in a new tab (1:00)">Move a 64-GPU training job <small>1:00</small><span aria-hidden="true">↗</span></a>
+       <a data-for="outage" hidden href="https://youtu.be/kTFbxm3snsg" rel="noopener noreferrer" target="_blank" aria-label="Watch “Move eight inference replicas” on YouTube in a new tab (1:00)">Move eight inference replicas <small>1:00</small><span aria-hidden="true">↗</span></a>
+     </div>
+   </div>
    <div id="controls"></div>
    <div class="codeblock">
      <div class="terminal"><div class="row"><span id="code-label"></span><span id="language"></span></div><pre id="code"></pre></div>
@@ -902,6 +919,7 @@ function pick(id){
  if(id===selected)return
  selected=id
  prepareExample(id)
+ for(const link of by('films').children)link.hidden=!link.dataset.for.split(' ').includes(id)
  const [name,title,lead,lang,detail,how]=titles[id]
  for(const [key,b] of Object.entries(buttons))b.setAttribute('aria-pressed',String(key===id))
  by('notes').open=false
