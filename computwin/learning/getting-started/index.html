@@ -77,6 +77,8 @@
               </ul>
               <p class="caption"><span class="caption-text">Example Walkthroughs</span></p>
               <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../runnable-examples/">Run the nine examples</a>
+                  </li>
                   <li class="toctree-l1"><a class="reference internal" href="../../samples/">Choose a Sample</a>
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../rank-placement/">Place work on Ironwood</a>
@@ -114,7 +116,7 @@
         
       </nav>
       <div class="wy-nav-content">
-        <div class="rst-content"><div class="site-note"><a href="/">CompuTwin home</a><a href="/examples/">Interactive examples</a><a href="/#source">Source release</a></div><div role="navigation" aria-label="breadcrumbs navigation">
+        <div class="rst-content"><div class="site-note"><a href="/">CompuTwin home</a><a href="/examples/">Interactive examples</a><a href="https://github.com/CompuTwin/computwin">Source</a></div><div role="navigation" aria-label="breadcrumbs navigation">
   <ul class="wy-breadcrumbs">
     <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
           <li class="breadcrumb-item">Build a system</li>
@@ -208,9 +210,9 @@ for that validation. The default <code>target describe</code> reports diagnostic
 authority and an unknown runtime for the programming view.</p>
 <p><a href="../coding-agent/#use-your-own-target">Use this same model with your agent</a>
 or try
-Fursoy (<code>examples/designs/site-to-die-fursoy/README.md</code>),
-XIAO UART (<code>examples/designs/xiao-uart-cluster/README.md</code>),
-and NanoDC mixed-media (<code>examples/designs/nanodc-mixed-media/README.md</code>).</p>
+<a href="https://github.com/CompuTwin/computwin/blob/main/examples/designs/site-to-die-fursoy/README.md">Fursoy</a>,
+<a href="https://github.com/CompuTwin/computwin/blob/main/examples/designs/xiao-uart-cluster/README.md">XIAO UART</a>,
+and <a href="https://github.com/CompuTwin/computwin/blob/main/examples/designs/nanodc-mixed-media/README.md">NanoDC mixed-media</a>.</p>
 <h2 id="check-a-routed-board">Check a routed board<a class="headerlink" href="#check-a-routed-board" title="Permanent link">&para;</a></h2>
 <p>CompuTwin checks routing; it does not bundle a router. The <code>site-to-die</code>
 example carries a Specctra DSN board for the node. Write a route job from it,
@@ -225,10 +227,10 @@ Check those constraints in the board design tool before relying on the
 physical layout.</p>
 <p><code>computwin route run JOB BOARD --freerouting-jar PATH -o DIR</code> invokes a user-installed
 Freerouting jar as a separate process and checks its output the same way; see the
-routing harness contract (<code>docs/contracts/routing-harness.md</code>).</p>
+<a href="https://github.com/CompuTwin/computwin/blob/main/docs/contracts/routing-harness.md">routing harness contract</a>.</p>
 <h2 id="open-the-desktop-viewer">Open the desktop viewer<a class="headerlink" href="#open-the-desktop-viewer" title="Permanent link">&para;</a></h2>
 <p>Install the desktop bundle or configure Godot 4 as described in
-desktop setup (<code>apps/desktop/README.md</code>). For source development,
+<a href="https://github.com/CompuTwin/computwin/blob/main/apps/desktop/README.md">desktop setup</a>. For source development,
 <code>COMPUTWIN_GODOT</code> selects the Godot executable and <code>COMPUTWIN_DESKTOP_PROJECT</code>
 selects this checkout's <code>apps/desktop</code> directory.</p>
 <pre><code class="language-sh">computwin view examples/designs/minimal-leaf-spine/design.v
@@ -242,7 +244,7 @@ Closing the app stops its backend. To run only the API for another client:</p>
 <p>Stop an API-only session with Ctrl-C. Edit Verilog, specifications or Tcl in
 an external editor, validate again, and choose <strong>Open design…</strong> to rebuild from
 disk. <strong>Refresh</strong> reloads the current session; it does not rebuild edited HDL.</p>
-<p>Continue with the agent CLI guide (<code>docs/agent-cli-guide.md</code>) for saved workspaces,
+<p>Continue with the <a href="https://github.com/CompuTwin/computwin/blob/main/docs/agent-cli-guide.md">agent CLI guide</a> for saved workspaces,
 observations and review artifacts.</p>
               
             </div>
@@ -270,6 +272,10 @@ observations and review artifacts.</p>
 
   <div class="rst-versions" role="note" aria-label="Versions">
   <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/CompuTwin/computwin" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
     
     
       <span><a href="../setup/" style="color: #fcfcfc">&laquo; Previous</a></span>

@@ -77,10 +77,11 @@
     <div>
       <div class="overline">Quick start · Apple Silicon</div>
       <h2 id="get-started">Trace your first connection.</h2>
-      <p>Install the prebuilt CLI with <a href="https://brew.sh/">Homebrew</a> on macOS 14 or later. The preview includes a two-board design, so you can start without a source checkout or a Rust compiler.</p>
+      <p>Install the prebuilt CLI with <a href="https://brew.sh/">Homebrew</a> on macOS 14 or later. Start with a two-board design. All nine examples come with the CLI. You can run them without a source checkout.</p>
       <div class="textlinks">
         <a class="inline" href="/computwin/learning/setup/">Linux or source setup <span aria-hidden="true">→</span></a>
-        <a class="inline" href="https://github.com/CompuTwin/computwin/releases/tag/v0.2.0-preview.1">Release notes</a>
+        <a class="inline" href="/computwin/learning/setup/#upgrade-the-preview">Upgrade the preview</a>
+        <a class="inline" href="https://github.com/CompuTwin/computwin/releases/tag/v0.2.0-preview.2">Release notes</a>
       </div>
     </div>
     <div>
@@ -93,8 +94,10 @@ graph="$(mktemp -d)/carrier.graph"
   --require-checked -o "$graph"
 "$ct/bin/computwin" trace "$graph" \
   --from carrier/host/tx1 \
-  --to 'carrier/sockets[1]/node/D7'</code></pre></div>
-      <p>Look for <code>rx_trace</code>. Host channel 1 reaches pin D7 on the second board. <a href="/computwin/learning/coding-agent/#trace-a-byte-on-a-circuit-board">Trace the reply with your coding agent →</a></p>
+  --to 'carrier/sockets[1]/node/D7'
+"$ct/bin/computwin" target brief "$graph"
+printf 'Graph for your agent: %s\n' "$graph"</code></pre></div>
+      <p>Look for <code>rx_trace</code>. Host channel 1 reaches pin D7 on the second board. Save the printed path for your agent. <a href="/computwin/learning/coding-agent/#trace-a-byte-on-a-circuit-board">Trace the reply with your coding agent →</a></p>
       <span class="copy-status" role="status"></span>
     </div>
   </section>
@@ -113,7 +116,7 @@ graph="$(mktemp -d)/carrier.graph"
   <section class="bounds cases" aria-labelledby="examples">
     <div class="overline">Interactive examples</div>
     <h2 id="examples">What are you building?</h2>
-    <p>Pick a target. Change the code or the hardware and see what follows. Each example runs in your browser.</p>
+    <p>Explore a design in your browser. Then run it locally or copy a task for your coding agent. <a href="/computwin/learning/runnable-examples/" class="inline">See all nine commands and prompts →</a></p>
     <div class="links">
       <a href="/examples/#board"><span>Circuit board</span><strong>Which pins should the firmware use?</strong><span aria-hidden="true">→</span></a>
       <a href="/examples/#mesh"><span>RISC-V chip</span><strong>Can a core keep this write in local memory?</strong><span aria-hidden="true">→</span></a>
@@ -134,9 +137,13 @@ graph="$(mktemp -d)/carrier.graph"
     <div>
       <p>Describe the parts and connections in structural Verilog. Add hardware specifications and Tcl constraints. CompuTwin checks the design and saves a model your team can query, whether the target is a microcontroller, a workstation or a cluster.</p>
       <p>Maintain the design in one place. Your firmware agent can look up a pin while another agent traces network paths or checks which chips share a power supply. When the wiring changes, edit the design once, rebuild the model and share the update.</p>
-      <div class="cmd"><div>Inspect the example carrier board</div><pre><code>computwin target brief carrier.graph</code></pre></div>
+      <div class="cmd step"><div><span>Check both directions · Python 3.9+</span><button type="button" aria-label="Copy board example" data-copy-step>Copy</button></div><pre><code>ct="$(brew --prefix computwin)"
+ex="$ct/share/computwin/examples"
+demo="$ex/quickstart/run.py"
+python3 "$demo" board \
+  --socket 1</code></pre></div>
       <div class="textlinks">
-        <a class="inline" href="/computwin/learning/coding-agent/#trace-a-byte-on-a-circuit-board">Try it with your agent <span aria-hidden="true">→</span></a>
+        <a class="inline" href="/examples/#board">Get the board prompt <span aria-hidden="true">→</span></a>
         <a class="inline" href="/computwin/learning/getting-started/">Build a system <span aria-hidden="true">→</span></a>
       </div>
     </div>

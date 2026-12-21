@@ -63,6 +63,8 @@
               </ul>
               <p class="caption"><span class="caption-text">Example Walkthroughs</span></p>
               <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../runnable-examples/">Run the nine examples</a>
+                  </li>
                   <li class="toctree-l1"><a class="reference internal" href="../../samples/">Choose a Sample</a>
                   </li>
                   <li class="toctree-l1 current"><a class="reference internal current" href="#">Place work on Ironwood</a>
@@ -106,7 +108,7 @@
         
       </nav>
       <div class="wy-nav-content">
-        <div class="rst-content"><div class="site-note"><a href="/">CompuTwin home</a><a href="/examples/">Interactive examples</a><a href="/#source">Source release</a></div><div role="navigation" aria-label="breadcrumbs navigation">
+        <div class="rst-content"><div class="site-note"><a href="/">CompuTwin home</a><a href="/examples/">Interactive examples</a><a href="https://github.com/CompuTwin/computwin">Source</a></div><div role="navigation" aria-label="breadcrumbs navigation">
   <ul class="wy-breadcrumbs">
     <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
           <li class="breadcrumb-item">Example Walkthroughs</li>
@@ -126,7 +128,7 @@ For a shorter exercise, <a href="../coding-agent/">start with a pair of servers<
 <p>Imagine dividing a simulation into 64 blocks. Each worker, or <em>rank</em>, sends
 data to its six neighbors on every step. Opposite faces of the grid meet.
 Should you number the workers in host order? The answer depends on the links.</p>
-<p>Build the example Ironwood slice (<code>examples/designs/ironwood-tpu7x/README.md</code>).
+<p>Build the example <a href="https://github.com/CompuTwin/computwin/blob/main/examples/designs/ironwood-tpu7x/README.md">Ironwood slice</a>.
 Keep this shell open for the checks below.</p>
 <pre><code class="language-sh">work=$(mktemp -d /tmp/computwin-agent.XXXXXX)
 model=&quot;$work/ironwood.graph&quot;
@@ -163,7 +165,7 @@ total link traversals and the evidence for your choice. Do not predict speed.
 </code></pre>
 <h2 id="check-the-result">Check the result<a class="headerlink" href="#check-the-result" title="Permanent link">&para;</a></h2>
 <p>You can reproduce the agent's input independently. The
-placement example (<code>examples/showcase/torus_halo.py</code>)
+<a href="https://github.com/CompuTwin/computwin/blob/main/examples/showcase/torus_halo.py">placement example</a>
 opens a frozen target session, follows the links and verifies the neighboring
 pairs. Save a separate copy for comparison.</p>
 <pre><code class="language-sh">PYTHONPATH=python/computwin_topology/src python3 examples/showcase/torus_halo.py \
@@ -223,7 +225,7 @@ because ranks run from 0 to 63. Ask the agent to test a mismatched
 fingerprint on copies of the two JSON files as well.</p>
 <p><strong>Try a second machine.</strong> Repeat the build and placement steps in a fresh
 directory with <code>examples/designs/cray-t3e-torus/design.v</code>. Both orders now
-take 384 traversals. The worked comparison (<code>examples/showcase/README.md</code>)
+take 384 traversals. The <a href="https://github.com/CompuTwin/computwin/blob/main/examples/showcase/README.md#map-a-periodic-stencil">worked comparison</a>
 shows why the same numbering rule has different consequences.</p>
               
             </div>
@@ -251,6 +253,10 @@ shows why the same numbering rule has different consequences.</p>
 
   <div class="rst-versions" role="note" aria-label="Versions">
   <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/CompuTwin/computwin" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
     
     
       <span><a href="../../samples/" style="color: #fcfcfc">&laquo; Previous</a></span>

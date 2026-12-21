@@ -49,6 +49,10 @@
               <ul class="current">
                 <li class="toctree-l1 current"><a class="reference internal current" href="#">Set up the CLI</a>
     <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#install-the-apple-silicon-preview">Install the Apple Silicon preview</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#upgrade-the-preview">Upgrade the preview</a>
+    </li>
     <li class="toctree-l2"><a class="reference internal" href="#build-the-current-cli">Build the current CLI</a>
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#run-the-examples">Run the examples</a>
@@ -73,6 +77,8 @@
               </ul>
               <p class="caption"><span class="caption-text">Example Walkthroughs</span></p>
               <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../runnable-examples/">Run the nine examples</a>
+                  </li>
                   <li class="toctree-l1"><a class="reference internal" href="../../samples/">Choose a Sample</a>
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../rank-placement/">Place work on Ironwood</a>
@@ -110,7 +116,7 @@
         
       </nav>
       <div class="wy-nav-content">
-        <div class="rst-content"><div class="site-note"><a href="/">CompuTwin home</a><a href="/examples/">Interactive examples</a><a href="/#source">Source release</a></div><div role="navigation" aria-label="breadcrumbs navigation">
+        <div class="rst-content"><div class="site-note"><a href="/">CompuTwin home</a><a href="/examples/">Interactive examples</a><a href="https://github.com/CompuTwin/computwin">Source</a></div><div role="navigation" aria-label="breadcrumbs navigation">
   <ul class="wy-breadcrumbs">
     <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
       <li class="breadcrumb-item active">Set up the CLI</li>
@@ -123,11 +129,43 @@
             <div class="section" itemprop="articleBody">
               
                 <h1 id="set-up-the-cli">Set up the CLI<a class="headerlink" href="#set-up-the-cli" title="Permanent link">&para;</a></h1>
-<p>Use the CLI, examples and Python client from one revision. These steps assume
-a CompuTwin checkout on Linux x86-64
+<p><strong>Already have a matching CLI and a saved model?</strong>
+<a href="../coding-agent/#use-your-own-target">Query that target directly</a>. Keep
+<code>model.sqlite</code> and its trust files together.</p>
+<h2 id="install-the-apple-silicon-preview">Install the Apple Silicon preview<a class="headerlink" href="#install-the-apple-silicon-preview" title="Permanent link">&para;</a></h2>
+<p>On macOS 14 or later with <a href="https://brew.sh/">Homebrew</a>, install the
+<a href="https://github.com/CompuTwin/computwin/releases/tag/v0.2.0-preview.2">prebuilt CLI</a>.
+The preview includes the CLI, designs, libraries and specifications.
+The <a href="../runnable-examples/">nine runnable examples</a> use Python 3.9 or later
+with its standard library. You can also use the CLI directly without Python.</p>
+<pre><code class="language-sh">brew install computwin/tap/computwin
+export PATH=&quot;$(brew --prefix computwin)/bin:$PATH&quot;
+computwin --version
+</code></pre>
+<p><a href="https://computwin.org/#get-started">Trace the first connection</a> or
+<a href="../coding-agent/#trace-a-byte-on-a-circuit-board">follow the request and reply</a>.</p>
+<h2 id="upgrade-the-preview">Upgrade the preview<a class="headerlink" href="#upgrade-the-preview" title="Permanent link">&para;</a></h2>
+<p>If you already installed the preview, update the tap and upgrade the formula.</p>
+<pre><code class="language-sh">brew update
+brew upgrade computwin/tap/computwin
+&quot;$(brew --prefix computwin)/bin/computwin&quot; --version
+</code></pre>
+<p>Expect <code>0.2.0-preview.2</code> or later for the example runner and JSON failure
+reports. If a valid new model looks incomplete or the shell asks for
+<code>system-model.json</code>, check for an older executable.</p>
+<pre><code class="language-sh">command -v computwin
+computwin --version
+&quot;$(brew --prefix computwin)/bin/computwin&quot; --version
+</code></pre>
+<p>Use the explicit path from the last line or put the Homebrew directory first
+in this shell with <code>export PATH="$(brew --prefix computwin)/bin:$PATH"</code>.
+Give your agent the same executable and the full graph path. No other
+installation needs to be removed.</p>
+<h2 id="build-the-current-cli">Build the current CLI<a class="headerlink" href="#build-the-current-cli" title="Permanent link">&para;</a></h2>
+<p>Use the CLI and examples from one revision. These steps assume
+a <a href="https://github.com/CompuTwin/computwin">CompuTwin checkout</a> on Linux x86-64
 or macOS arm64. Open a terminal at the repository root. Run the commands in
 the same shell so the tools stay on <code>PATH</code>.</p>
-<h2 id="build-the-current-cli">Build the current CLI<a class="headerlink" href="#build-the-current-cli" title="Permanent link">&para;</a></h2>
 <p>The checkout pins Rust in <code>rust-toolchain.toml</code>. Use rustup to select it.
 The CLI embeds Yosys and Tcl. The first build needs network access to
 download dependencies and verified sources, plus these local tools.</p>
@@ -135,10 +173,12 @@ download dependencies and verified sources, plus these local tools.</p>
 <li>A C++20 compiler, Make, Clang and libclang, Z3 development files and <code>curl</code>.</li>
 <li>CMake 3.28+, Ninja, bison 3.6+ and upstream flex 2.6+. On macOS put upstream
   flex and bison ahead of the system versions. See the
-  toolchain notes (<code>tools/verilog/README.md</code>)
+  <a href="https://github.com/CompuTwin/computwin/blob/main/tools/verilog/README.md">toolchain notes</a>
   for tested versions.</li>
-<li>Python 3.12 or later as <code>python3</code> for the example client and tool setup.</li>
 </ul>
+<p>The <a href="../coding-agent/#trace-a-byte-on-a-circuit-board">first board trace</a>
+uses only the CLI. For Python client examples and development tool setup,
+use Python 3.12 or later as <code>python3</code> and the client from this checkout.</p>
 <pre><code class="language-sh">rustup show active-toolchain
 cargo build --locked -p fabric-cli --bin computwin
 export PATH=&quot;${CARGO_TARGET_DIR:-$PWD/target}/debug:$PATH&quot;
@@ -151,8 +191,7 @@ You can leave the hardware design sources and authoring tools on the machine
 that produced the model.</p>
 <h2 id="run-the-examples">Run the examples<a class="headerlink" href="#run-the-examples" title="Permanent link">&para;</a></h2>
 <p>The CLI can build the starter designs with its embedded tools. Leave
-<code>COMPUTWIN_YOSYS</code> unset to use the embedded fallback for Verilog elaboration.
-The examples use the Python client directly from this checkout.</p>
+<code>COMPUTWIN_YOSYS</code> unset to use the embedded fallback for Verilog elaboration.</p>
 <ul>
 <li><a href="../coding-agent/">Write code with your agent</a> using the connections in a saved target.</li>
 <li><a href="../getting-started/">Build and inspect a system</a> starting with a small fabric.</li>
@@ -175,7 +214,7 @@ own shell, give it the absolute CLI path from <code>command -v computwin</code>.
 <p>An <code>unsupported design manifest format</code> error often means the executable and
 design come from different revisions. Check <code>command -v computwin</code> and rebuild
 from this checkout. Keep format identifiers intact. For a historical
-prerelease (<code>docs/install.md</code>),
+<a href="https://github.com/CompuTwin/computwin/blob/main/docs/install.md#development-prereleases-from-github-releases">prerelease</a>,
 use the examples inside its own <code>share/computwin</code> directory. Older packages
 can produce a different saved model format.</p>
               
@@ -204,6 +243,10 @@ can produce a different saved model format.</p>
 
   <div class="rst-versions" role="note" aria-label="Versions">
   <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/CompuTwin/computwin" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
     
     
       <span><a href="../coding-agent/" style="color: #fcfcfc">&laquo; Previous</a></span>

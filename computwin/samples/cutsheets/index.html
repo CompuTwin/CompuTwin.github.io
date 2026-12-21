@@ -69,6 +69,8 @@
               </ul>
               <p class="caption"><span class="caption-text">Example Walkthroughs</span></p>
               <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../../learning/runnable-examples/">Run the nine examples</a>
+                  </li>
                   <li class="toctree-l1"><a class="reference internal" href="../">Choose a Sample</a>
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../../learning/rank-placement/">Place work on Ironwood</a>
@@ -106,7 +108,7 @@
         
       </nav>
       <div class="wy-nav-content">
-        <div class="rst-content"><div class="site-note"><a href="/">CompuTwin home</a><a href="/examples/">Interactive examples</a><a href="/#source">Source release</a></div><div role="navigation" aria-label="breadcrumbs navigation">
+        <div class="rst-content"><div class="site-note"><a href="/">CompuTwin home</a><a href="/examples/">Interactive examples</a><a href="https://github.com/CompuTwin/computwin">Source</a></div><div role="navigation" aria-label="breadcrumbs navigation">
   <ul class="wy-breadcrumbs">
     <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
           <li class="breadcrumb-item">Build a system</li>
@@ -129,7 +131,7 @@ and observed snapshots remain separate.</p>
 physical medium: from a <code>medium</code> column (<code>fiber</code> or <code>copper</code>), or from
 <code>--medium</code> for rows without one; the two must agree. A JSON field map translates custom column headers
 to canonical fields; inline mappings can override entries. A row names the connector of each
-end of its cable in the columns <code>connector_a</code> and <code>connector_b</code>; a sheet with
+end of its cable in the columns <code>connector_a</code> and <code>connector_b</code> (RT-ARCH-974); a sheet with
 the single column <code>connector_type</code> is refused, and a row whose two ends differ is refused
 by name because the importer builds one connector per cable segment. Map actual device
 and port identities, never classifications guessed from names. Known desired
@@ -149,10 +151,10 @@ while <code>verify-artifacts --workspace &lt;ws&gt;</code> checks the resulting 
 rejects it when it is stale for the workspace's current design, approved plan
 or HEAD-desired change. The physical <code>apply</code>
 entry point is unavailable; rendering files does not change installed hardware.</p>
-<p>See the agent CLI guide (<code>docs/agent-cli-guide.md</code>)
+<p>See the <a href="https://github.com/CompuTwin/computwin/blob/main/docs/agent-cli-guide.md">agent CLI guide</a>
 for runnable workspace commands and the command help for provider arguments.
 The sample cut sheets and device metadata are described in
-examples/cutsheets (<code>examples/cutsheets/README.md</code>).</p>
+<a href="https://github.com/CompuTwin/computwin/blob/main/examples/cutsheets/README.md">examples/cutsheets</a>.</p>
 <h2 id="try-a-local-cable-survey">Try a local cable survey<a class="headerlink" href="#try-a-local-cable-survey" title="Permanent link">&para;</a></h2>
 <p>After <a href="../../learning/setup/">setting up the CLI</a>, run from the repository
 root. Save a desired design and export its 16-cable schedule. The exercise
@@ -212,7 +214,7 @@ that a technician installed those cables.</p>
           </div><footer>
     <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
         <a href="../../dsl/walkthrough/" class="btn btn-neutral float-left" title="Read the first design"><span class="icon icon-circle-arrow-left"></span> Previous</a>
-        <a href="../" class="btn btn-neutral float-right" title="Choose a Sample">Next <span class="icon icon-circle-arrow-right"></span></a>
+        <a href="../../learning/runnable-examples/" class="btn btn-neutral float-right" title="Run the nine examples">Next <span class="icon icon-circle-arrow-right"></span></a>
     </div>
 
   <hr/>
@@ -234,11 +236,15 @@ that a technician installed those cables.</p>
   <div class="rst-versions" role="note" aria-label="Versions">
   <span class="rst-current-version" data-toggle="rst-current-version">
     
+        <span>
+          <a href="https://github.com/CompuTwin/computwin" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
     
       <span><a href="../../dsl/walkthrough/" style="color: #fcfcfc">&laquo; Previous</a></span>
     
     
-      <span><a href="../" style="color: #fcfcfc">Next &raquo;</a></span>
+      <span><a href="../../learning/runnable-examples/" style="color: #fcfcfc">Next &raquo;</a></span>
     
   </span>
 </div>
