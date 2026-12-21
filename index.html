@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="/style.css?v=quickstart1">
 <link rel="preload" href="/media/chassis.webp" as="image" fetchpriority="high">
 <script defer src="/tour.js?v=quickstart1"></script>
-<link rel="stylesheet" href="/film.css">
+<link rel="stylesheet" href="/film.css?v=hero1">
 <script defer src="/film.js"></script>
 </head>
 <body>
@@ -40,12 +40,25 @@
         <p>CompuTwin models how your hardware connects, from a single chip to a data center. Every coding agent can query the same model as it writes code.</p>
         <div class="actions">
           <a class="cta" href="#get-started">Get started <span aria-hidden="true">→</span></a>
-          <a class="film-link" href="https://youtu.be/-j7nF7nXoC0" aria-label="Watch the CompuTwin overview, 1 minute 30 seconds"><span aria-hidden="true">▶</span>Watch the film <small>1:30</small></a>
+          <a class="plain" href="#tour">Explore the hardware <span aria-hidden="true">↓</span></a>
         </div>
       </div>
+      <a class="film-link" href="https://youtu.be/-j7nF7nXoC0" aria-label="Watch the CompuTwin overview, 1 minute 30 seconds" aria-haspopup="dialog">
+        <img src="/media/gpu.webp" width="1400" height="1050" alt="" fetchpriority="high">
+        <span class="play"><svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M9 5Q9 3 11 4L29 15Q31 16 29 17L11 28Q9 29 9 27Z"/></svg></span>
+        <span class="film-caption">Watch the film <small>1:30</small></span>
+      </a>
+    </div>
+  </section>
+  <section class="bounds reason hardware" aria-labelledby="tour">
+    <div>
+      <div class="overline">Interactive tour</div>
+      <h2 id="tour">From a data center to a single GPU.</h2>
+      <p>Follow the connections your coding agent can query. Select a level to see how GPUs share a board and how NVLink connects them across a rack.</p>
+    </div>
       <figure class="tour" aria-label="Explore a modeled data center">
         <div class="picture">
-          <img width="1400" height="1050" fetchpriority="high" id="photo" alt="A compute chassis slides out of Rack 04 to reveal a board with four GPUs." src="/media/chassis.webp">
+          <img width="1400" height="1050" loading="lazy" id="photo" alt="A compute chassis slides out of Rack 04 to reveal a board with four GPUs." src="/media/chassis.webp">
         </div>
         <figcaption>
           <div class="levels" id="levels" role="group" aria-label="View a different level of the model">
@@ -59,7 +72,6 @@
           <p id="fact" aria-live="polite">A compute chassis slides out of Rack 04.</p>
         </figcaption>
       </figure>
-    </div>
   </section>
   <section class="bounds reason quick" aria-labelledby="get-started">
     <div>
