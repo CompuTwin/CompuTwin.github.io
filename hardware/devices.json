@@ -1,0 +1,27 @@
+{
+    "format": "computwin.cutsheet-devices/v1",
+    "devices": [
+        {
+            "name": "api-01",
+            "type": "compute"
+        },
+        {
+            "name": "api-02",
+            "type": "compute"
+        },
+        {
+            "name": "api-03",
+            "type": "compute"
+        },
+        {
+            "name": "tor-a",
+            "type": "switch",
+            "tier": "leaf"
+        },
+        {
+            "name": "tor-b",
+            "type": "switch",
+            "tier": "leaf"
+        }
+    ]
+}

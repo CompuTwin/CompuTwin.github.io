@@ -1,0 +1,8 @@
+cable_id,a_device,a_port,b_device,b_port,medium,connector_a,connector_b,strands,length_m
+A01,api-01,eth0,tor-a,E1,fiber,LcDuplex,LcDuplex,2,3
+B01,api-01,eth1,tor-b,E1,fiber,LcDuplex,LcDuplex,2,3
+A02,api-02,eth0,tor-a,E2,fiber,LcDuplex,LcDuplex,2,3
+B02,api-02,eth1,tor-a,E3,fiber,LcDuplex,LcDuplex,2,3
+A03,api-03,eth0,tor-a,E4,fiber,LcDuplex,LcDuplex,2,3
+B03,api-03,eth1,tor-b,E4,fiber,LcDuplex,LcDuplex,2,3
+TRUNK,tor-a,E5,tor-b,E5,fiber,LcDuplex,LcDuplex,2,3

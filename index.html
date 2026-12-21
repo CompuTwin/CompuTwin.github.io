@@ -20,6 +20,7 @@
 <link rel="stylesheet" href="/style.css?v=quickstart1">
 <link rel="preload" href="/media/chassis.webp" as="image" fetchpriority="high">
 <script defer src="/tour.js?v=quickstart1"></script>
+<link rel="stylesheet" href="/hardware/start.css">
 <link rel="stylesheet" href="/film.css?v=hero1">
 <script defer src="/film.js"></script>
 </head>
@@ -75,31 +76,39 @@
   </section>
   <section class="bounds reason quick" aria-labelledby="get-started">
     <div>
-      <div class="overline">Quick start · Apple Silicon</div>
-      <h2 id="get-started">Trace your first connection.</h2>
-      <p>Install the prebuilt CLI with <a href="https://brew.sh/">Homebrew</a> on macOS 14 or later. Start with a two-board design. All nine examples come with the CLI. You can run them without a source checkout.</p>
+      <div class="overline">Quick start · Apple silicon · macOS 14+</div>
+      <h2 id="get-started">Bring your own hardware.</h2>
+      <p>Start with the computer you’re using. Give your coding agent a model of its CPU, caches and memory so it can check assumptions against your hardware.</p>
+      <div class="cmd step"><div><span>Install CompuTwin</span><button type="button" aria-label="Copy install computwin command" data-copy-step>Copy</button></div><pre><code>brew install computwin/tap/computwin</code></pre></div>
+      <p><a href="/hardware/computwin.pyz" download="computwin.pyz">Download the importer ↓</a> and leave it in your Downloads folder. Run the command for your hardware from your project folder with Python 3.9 or later. Your model stays on your machine.</p>
       <div class="textlinks">
-        <a class="inline" href="/computwin/learning/setup/">Linux or source setup <span aria-hidden="true">→</span></a>
+        <a class="inline" href="/computwin/learning/setup/">Linux or source setup →</a>
         <a class="inline" href="/computwin/learning/setup/#upgrade-the-preview">Upgrade the preview</a>
-        <a class="inline" href="https://github.com/CompuTwin/computwin/releases/tag/v0.2.0-preview.2">Release notes</a>
       </div>
     </div>
-    <div>
-      <div class="cmd step"><div><span>1. Install the CLI</span><button type="button" aria-label="Copy install command" data-copy-step>Copy</button></div><pre><code>brew install computwin/tap/computwin</code></pre></div>
-      <div class="cmd step"><div><span>2. Trace a signal</span><button type="button" aria-label="Copy trace commands" data-copy-step>Copy</button></div><pre><code>ct="$(brew --prefix computwin)"
-board="$ct/share/computwin/examples/designs/xiao-uart-cluster"
-graph="$(mktemp -d)/carrier.graph"
-"$ct/bin/computwin" build \
-  "$board/design.v" \
-  --require-checked -o "$graph"
-"$ct/bin/computwin" trace "$graph" \
-  --from carrier/host/tx1 \
-  --to 'carrier/sockets[1]/node/D7'
-"$ct/bin/computwin" target brief "$graph"
-printf 'Graph for your agent: %s\n' "$graph"</code></pre></div>
-      <p>Look for <code>rx_trace</code>. Host channel 1 reaches pin D7 on the second board. Save the printed path for your agent. <a href="/computwin/learning/coding-agent/#trace-a-byte-on-a-circuit-board">Trace the reply with your coding agent →</a></p>
+    <fieldset class="sources">
+      <legend>What do you want to import?</legend>
+      <input id="devbox" type="radio" name="source" checked><label for="devbox">This Mac</label>
+      <input id="kube" type="radio" name="source"><label for="kube">Kubernetes</label>
+      <input id="csv" type="radio" name="source"><label for="csv">Cable sheet</label>
+      <div class="machine">
+        <div class="cmd step"><div><span>Import this Mac</span><button type="button" aria-label="Copy import this mac command" data-copy-step>Copy</button></div><pre><code>python3 ~/Downloads/computwin.pyz</code></pre></div>
+        <p>Look for the cache line size in the output. CompuTwin saves the measurements in <code>my-computer/design/host.json</code> and the checked model in <code>my-computer/host.graph</code>.</p>
+        <blockquote><b>Ask your coding agent</b>Read my-computer/design/host.json. Could two threads in this project be writing to the same cache line? Show me where and suggest a benchmark.</blockquote>
+      </div>
+      <div class="cluster">
+        <div class="cmd step"><div><span>Preview Linux nodes</span><button type="button" aria-label="Copy preview linux nodes command" data-copy-step>Copy</button></div><pre><code>python3 ~/Downloads/computwin.pyz kubernetes -l kubernetes.io/os=linux</code></pre></div>
+        <p>Uses your current kubectl context. You need permission to list nodes and read the kube-system namespace. The preview shows node identities. Physical wiring stays unknown.</p>
+        <p>Review the changes. To save all nonconflicting changes in <code>cluster/</code>, repeat the command with <code>--apply</code> followed by the preview digest. Nothing is written to Kubernetes.</p>
+      </div>
+      <div class="sheet">
+        <div class="cmd step"><div><span>Import a cable sheet</span><button type="button" aria-label="Copy import a cable sheet command" data-copy-step>Copy</button></div><pre><code>python3 ~/Downloads/computwin.pyz sheet links.csv</code></pre></div>
+        <p>Put your cable list and device roles together in your project folder. Use these templates for the Homebrew preview, which requires measured lengths.</p>
+        <p><a href="/hardware/links.csv" download>links.csv ↓</a> &nbsp; <a href="/hardware/devices.json" download>devices.json ↓</a></p>
+        <p>Review <code>network/TODO.md</code> for missing facts. With the sample, ask your agent which server loses both links if switch <code>tor-a</code> goes offline.</p>
+      </div>
       <span class="copy-status" role="status"></span>
-    </div>
+    </fieldset>
   </section>
   <section class="bounds reason circuit" aria-labelledby="model">
     <a class="example-photo" href="/examples/#board" aria-label="Explore the two-board carrier">
@@ -137,11 +146,6 @@ printf 'Graph for your agent: %s\n' "$graph"</code></pre></div>
     <div>
       <p>Describe the parts and connections in structural Verilog. Add hardware specifications and Tcl constraints. CompuTwin checks the design and saves a model your team can query, whether the target is a microcontroller, a workstation or a cluster.</p>
       <p>Maintain the design in one place. Your firmware agent can look up a pin while another agent traces network paths or checks which chips share a power supply. When the wiring changes, edit the design once, rebuild the model and share the update.</p>
-      <div class="cmd step"><div><span>Check both directions · Python 3.9+</span><button type="button" aria-label="Copy board example" data-copy-step>Copy</button></div><pre><code>ct="$(brew --prefix computwin)"
-ex="$ct/share/computwin/examples"
-demo="$ex/quickstart/run.py"
-python3 "$demo" board \
-  --socket 1</code></pre></div>
       <div class="textlinks">
         <a class="inline" href="/examples/#board">Get the board prompt <span aria-hidden="true">→</span></a>
         <a class="inline" href="/computwin/learning/getting-started/">Build a system <span aria-hidden="true">→</span></a>

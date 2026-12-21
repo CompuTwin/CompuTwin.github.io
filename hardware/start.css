@@ -1,0 +1,14 @@
+.sources{min-width:0;border:0;padding:0;margin:0;position:relative;overflow-wrap:anywhere}
+.sources legend{font-size:1.25rem;font-weight:600;margin-bottom:16px;padding:0}
+.sources input{position:absolute;opacity:0;width:1px;height:1px}
+.sources label{display:inline-block;cursor:pointer;padding:10px 2%;font-weight:600;color:var(--dim);border-bottom:2px solid var(--line);font-size:clamp(14px,1.3vw,18px)}
+.sources input:checked+label{border-color:var(--mint);color:var(--mint);background:linear-gradient(transparent,#69ffe012)}
+.sources input:focus-visible+label{outline:2px solid var(--mint)}
+.sources>div{display:none}
+#devbox:checked~.machine,#kube:checked~.cluster,#csv:checked~.sheet{display:block}
+.sources blockquote{margin:24px 0 0;padding:0 0 0 18px;border-left:2px solid var(--mint);color:var(--dim)}
+.sources b{display:block;color:var(--white);margin-bottom:6px}
+.quick .sources .step:first-child{margin-top:24px}
+.quick .sources p code{font-size:.88em}
+@media(max-width:920px){.sources{margin-top:36px}}
+@media(max-width:380px){.sources label{font-size:13px;padding-inline:1%}}
