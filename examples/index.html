@@ -211,7 +211,6 @@ footer p:last-child{text-align:right}
 .processor img{position:absolute;inset:2% 11%;height:96%;width:78%;object-fit:contain}
 .processor .dimm{inset:6% 0;width:13%;height:88%}
 .processor .dimm.r{left:87%}
-.processor span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-weight:600;font-size:clamp(13px,2.29cqw,18px);letter-spacing:-.025em}
 .socket strong{font-size:clamp(14px,2.3cqw,18px);margin-top:6%;font-weight:520;letter-spacing:-.025em}
 .tasks{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:6%;width:99%}
 .tasks button{border-radius:5px;padding:7px 2px;border:1px solid #407993;background:#16374c;color:#d5f2ff;font-weight:500;font-size:clamp(12px,2cqw,15px);white-space:nowrap}
@@ -515,7 +514,7 @@ function renderSockets(){
  let color=best?'mint':end>=start?'warm':'blue'
  const sockets=[0,1].map(k=>{
     const cards=layout.map((s,i)=>s===k?'<button type="button" aria-label="Block '+(i+1)+', socket '+(k?'B':'A')+'" aria-pressed="'+String(firstBlock===i)+'" id="block'+i+'">Block '+(i+1)+'</button>':'').join('')
-    return '<div class="socket"><div class="processor">'+layer(8,'dimm')+layer(6)+layer(8,'dimm r')+'<span>CPU</span></div><strong>Socket '+(k?'B':'A')+'</strong><div class="tasks">'+cards+'</div></div>'
+    return '<div class="socket"><div class="processor">'+layer(8,'dimm')+layer(6)+layer(8,'dimm r')+'</div><strong>Socket '+(k?'B':'A')+'</strong><div class="tasks">'+cards+'</div></div>'
  })
  const arrow='<div class="socket-link"><div class="lane" style="--height:'+Math.max(5,100*end/69696)+'%"><div></div><div></div></div></div>'
  const help=(firstBlock===-1?'Select a block on each socket to swap them.':'Block '+(firstBlock+1)+' selected. Choose a block on the other socket.')
