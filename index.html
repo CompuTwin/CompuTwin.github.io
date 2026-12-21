@@ -84,10 +84,11 @@
       <h2 id="get-started">Bring your own hardware.</h2>
       <p>Start with the computer you’re using. Give your coding agent a model of its CPU, caches and memory so it can check assumptions against your hardware.</p>
       <div class="cmd step"><div><span>Install CompuTwin</span><button type="button" aria-label="Copy install computwin command" data-copy-step>Copy</button></div><pre><code>brew install computwin/tap/computwin</code></pre></div>
-      <p><a href="/hardware/computwin.pyz" download="computwin.pyz">Download the importer ↓</a> and leave it in your Downloads folder. Run the command for your hardware from your project folder with Python 3.9 or later. Your model stays on your machine.</p>
+      <p>Run the import from your project folder. Your hardware model stays local. You can reuse it across coding agents.</p>
       <div class="textlinks">
-        <a class="inline" href="/computwin/learning/setup/">Linux or source setup →</a>
-        <a class="inline" href="/computwin/learning/setup/#upgrade-the-preview">Upgrade the preview</a>
+        <a class="inline" href="/computwin/learning/hardware/">Import guide →</a>
+        <a class="inline" href="/computwin/learning/setup/#upgrade-the-preview">Upgrade the CLI</a>
+        <a class="inline" href="/computwin/learning/setup/#build-the-current-cli">Linux setup</a>
       </div>
     </div>
     <fieldset class="sources">
@@ -96,19 +97,19 @@
       <input id="kube" type="radio" name="source"><label for="kube">Kubernetes</label>
       <input id="csv" type="radio" name="source"><label for="csv">Cable sheet</label>
       <div class="machine">
-        <div class="cmd step"><div><span>Import this Mac</span><button type="button" aria-label="Copy import this mac command" data-copy-step>Copy</button></div><pre><code>python3 ~/Downloads/computwin.pyz</code></pre></div>
-        <p>Look for the cache line size in the output. CompuTwin saves the measurements in <code>my-computer/design/host.json</code> and the checked model in <code>my-computer/host.graph</code>.</p>
-        <blockquote><b>Ask your coding agent</b>Read my-computer/design/host.json. Could two threads in this project be writing to the same cache line? Show me where and suggest a benchmark.</blockquote>
+        <div class="cmd step"><div><span>Import this Mac</span><button type="button" aria-label="Copy import this mac command" data-copy-step>Copy</button></div><pre><code>computwin import local</code></pre></div>
+        <p>Look for your CPU, memory and cache line size. The checked model is in <code>my-computer/host.graph</code>.</p>
+        <blockquote><b>Ask your coding agent</b>Read my-computer/design/host.json. Could two workers in this project write to the same cache line? Check the layout and suggest a benchmark.</blockquote>
         <a class="watch" href="https://youtu.be/Fktzgq_a0Jo" data-film="Know your computer · Find false sharing on a Mac" aria-label="Watch “Find false sharing on a Mac”, 1 minute"><span>Find false sharing on a Mac</span><small>1:00</small></a>
       </div>
       <div class="cluster">
-        <div class="cmd step"><div><span>Preview Linux nodes</span><button type="button" aria-label="Copy preview linux nodes command" data-copy-step>Copy</button></div><pre><code>python3 ~/Downloads/computwin.pyz kubernetes -l kubernetes.io/os=linux</code></pre></div>
+        <div class="cmd step"><div><span>Preview Linux nodes</span><button type="button" aria-label="Copy preview linux nodes command" data-copy-step>Copy</button></div><pre><code>computwin import kubernetes -l kubernetes.io/os=linux</code></pre></div>
         <p>Uses your current kubectl context. You need permission to list nodes and read the kube-system namespace. The preview shows node identities. Physical wiring stays unknown.</p>
-        <p>Review the changes. To save all nonconflicting changes in <code>cluster/</code>, repeat the command with <code>--apply</code> followed by the preview digest. Nothing is written to Kubernetes.</p>
+        <p>Review the changes before saving a local design. <a href="/computwin/learning/hardware/#kubernetes">How to accept a node inventory →</a></p>
       </div>
       <div class="sheet">
-        <div class="cmd step"><div><span>Import a cable sheet</span><button type="button" aria-label="Copy import a cable sheet command" data-copy-step>Copy</button></div><pre><code>python3 ~/Downloads/computwin.pyz sheet links.csv</code></pre></div>
-        <p>Put your cable list and device roles together in your project folder. Use these templates for the Homebrew preview, which requires measured lengths.</p>
+        <div class="cmd step"><div><span>Import a cable sheet</span><button type="button" aria-label="Copy import a cable sheet command" data-copy-step>Copy</button></div><pre><code>computwin import sheet links.csv --devices devices.json</code></pre></div>
+        <p>Put the cable list and device roles in your project folder. Leave unmeasured lengths blank. Start with your own data or try these sample files.</p>
         <p><a href="/hardware/links.csv" download>links.csv ↓</a> &nbsp; <a href="/hardware/devices.json" download>devices.json ↓</a></p>
         <p>Review <code>network/TODO.md</code> for missing facts. With the sample, ask your agent which server loses both links if switch <code>tor-a</code> goes offline.</p>
       </div>
