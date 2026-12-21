@@ -20,6 +20,8 @@
 <link rel="stylesheet" href="/style.css?v=quickstart1">
 <link rel="preload" href="/media/chassis.webp" as="image" fetchpriority="high">
 <script defer src="/tour.js?v=quickstart1"></script>
+<link rel="stylesheet" href="/film.css">
+<script defer src="/film.js"></script>
 </head>
 <body>
 <header class="bounds">
@@ -38,7 +40,7 @@
         <p>CompuTwin models how your hardware connects, from a single chip to a data center. Every coding agent can query the same model as it writes code.</p>
         <div class="actions">
           <a class="cta" href="#get-started">Get started <span aria-hidden="true">→</span></a>
-          <a class="plain" href="#examples">Explore examples <span aria-hidden="true">↗</span></a>
+          <a class="film-link" href="https://youtu.be/-j7nF7nXoC0" aria-label="Watch the CompuTwin overview, 1 minute 30 seconds"><span aria-hidden="true">▶</span>Watch the film <small>1:30</small></a>
         </div>
       </div>
       <figure class="tour" aria-label="Explore a modeled data center">
@@ -147,5 +149,9 @@ graph="$(mktemp -d)/carrier.graph"
   <a class="brand" href="/"><img src="/mark.svg" height="23" width="21" alt="">CompuTwin</a>
   <p>Model the machine. <em>Optimize the code.</em></p>
 </footer>
+<dialog id="film" aria-labelledby="film-title">
+  <div class="film-top"><span id="film-title">Model your machine. Optimize the code.</span><button type="button" aria-label="Close video">×</button></div>
+  <template><iframe title="CompuTwin overview" src="https://www.youtube-nocookie.com/embed/-j7nF7nXoC0?autoplay=1&amp;playsinline=1&amp;rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></template>
+</dialog>
 </body>
 </html>
