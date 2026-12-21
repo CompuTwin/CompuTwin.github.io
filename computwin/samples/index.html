@@ -122,8 +122,9 @@
             <div class="section" itemprop="articleBody">
               
                 <h1 id="choose-a-native-example">Choose a native example<a class="headerlink" href="#choose-a-native-example" title="Permanent link">&para;</a></h1>
-<p>For a coding task, start with <a href="../learning/rank-placement/">rank placement on Ironwood and Cray T3E</a>.
-The same program can choose different placements when you change the target.</p>
+<p>Pick a hardware target and a decision your code needs to make. Start with
+<a href="../learning/coding-agent/#trace-a-byte-on-a-circuit-board">serial pins on a board</a>
+or compare <a href="../learning/rank-placement/">worker placement on two different computers</a>.</p>
 <h2 id="pick-a-programming-question">Pick a programming question<a class="headerlink" href="#pick-a-programming-question" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -133,6 +134,22 @@ The same program can choose different placements when you change the target.</p>
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>Which pins should the firmware use?</td>
+<td><a href="../learning/coding-agent/#trace-a-byte-on-a-circuit-board">Trace a byte between a host and a XIAO board</a></td>
+</tr>
+<tr>
+<td>How does a write reach another core's memory?</td>
+<td>Follow the 128-core RISC-V mesh (<code>specifications/riscv/README.md</code>)</td>
+</tr>
+<tr>
+<td>Where should a simulation place neighboring blocks?</td>
+<td>Compare CPU socket layouts (<code>examples/workloads/README.md</code>)</td>
+</tr>
+<tr>
+<td>Which chips depend on a voltage regulator?</td>
+<td>Trace power through the board to the die (<code>examples/designs/site-to-die/README.md</code>)</td>
+</tr>
 <tr>
 <td>Which nodes can hold a job across the fewest chassis?</td>
 <td>Place 15 nodes in Cray EX cabinets (<code>examples/designs/cray-ex-cabinets/README.md</code>)</td>

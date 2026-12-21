@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CompuTwin · Hardware models for coding agents</title>
-<meta name="description" content="Give your coding agent a physical model of the hardware. Explore a rack failure, LLM inference and training, GPU memory and CPU placement in CompuTwin.">
+<meta name="description" content="Model a circuit board, a chip, a workstation or a data center. Explore how a coding agent can use that hardware model to write firmware and optimize code.">
 <meta name="theme-color" content="#06111c">
 <link rel="canonical" href="https://computwin.org/">
 <link rel="icon" href="/mark.svg" type="image/svg+xml">
@@ -35,9 +35,9 @@
     <div class="bounds hero-body">
       <div class="intro">
         <h1>Your agent knows the code.<br><em>Show it the hardware.</em></h1>
-        <p>A coding agent can scan one server again and again and still miss how the GPUs connect. CompuTwin gives it a physical model to query as it writes code.</p>
+        <p>From a single chip to a whole data center, CompuTwin models how your hardware connects. Your coding agent can query that model as it writes code.</p>
         <div class="actions">
-          <a class="cta" href="/examples/#outage">Simulate a rack failure <span aria-hidden="true">→</span></a>
+          <a class="cta" href="#examples">Explore examples <span aria-hidden="true">→</span></a>
           <a class="plain" href="/computwin/">Read the docs <span aria-hidden="true">↗</span></a>
         </div>
       </div>
@@ -59,38 +59,44 @@
       </figure>
     </div>
   </section>
-  <section class="bounds reason" aria-labelledby="model">
+  <section class="bounds reason circuit" aria-labelledby="model">
+    <a class="example-photo" href="/examples/#board" aria-label="Explore the two-board carrier">
+      <img width="1400" height="1050" loading="lazy" src="/media/carrier.webp" alt="A host controller and two XIAO ESP32-S3 boards on the example carrier.">
+    </a>
     <div>
-      <div class="overline">One physical model</div>
-      <h2 id="model">When a rack goes offline, the code needs a new plan.</h2>
-    </div>
-    <div>
-      <p>Imagine a training job that needs 64 GPUs in groups of eight. A rack fails. Two other racks have 32 free GPUs each. Alternating between them splits every group across the network.</p>
-      <p>Update the hardware model and the agent can check which GPUs share fast links. Now it can change the placement code to keep four whole groups in each rack.</p>
-      <a class="inline" href="/examples/#outage">Compare the two placements <span aria-hidden="true">→</span></a>
+      <div class="overline">Board firmware</div>
+      <h2 id="model">Which pin receives the signal?</h2>
+      <p>A coding agent can scan a host again and again and still miss the copper trace that leads to a circuit board. Without the wiring, it has to guess which channel to use.</p>
+      <p>These two boards are identical. Follow the trace to the second one and see which pins the firmware uses to receive a byte and send it back.</p>
+      <a class="inline" href="/examples/#board">Trace the circuit board <span aria-hidden="true">→</span></a>
     </div>
   </section>
   <section class="bounds cases" aria-labelledby="examples">
     <div class="overline">Interactive examples</div>
-    <h2 id="examples">What would your agent change?</h2>
-    <p>Try the decisions in your browser. Each example uses a saved hardware model and runs locally.</p>
+    <h2 id="examples">What are you building?</h2>
+    <p>Pick a target. Change the code or the hardware and see what follows. Each example runs in your browser.</p>
     <div class="links">
+      <a href="/examples/#board"><span>Circuit board</span><strong>Which pins should the firmware use?</strong><span aria-hidden="true">→</span></a>
+      <a href="/examples/#mesh"><span>RISC-V chip</span><strong>Can a core keep this write in local memory?</strong><span aria-hidden="true">→</span></a>
+      <a href="/examples/#kernel"><span>GPU kernel</span><strong>How can one extra column help 32 threads?</strong><span aria-hidden="true">→</span></a>
+      <a href="/examples/#numa"><span>CPU sockets</span><strong>Which tasks should share a socket?</strong><span aria-hidden="true">→</span></a>
+      <a href="/examples/#signal"><span>Hardware design</span><strong>Which chips lose power when a component fails?</strong><span aria-hidden="true">→</span></a>
       <a href="/examples/#inference"><span>LLM inference</span><strong>Will a 405B language model fit on two GPUs?</strong><span aria-hidden="true">→</span></a>
       <a href="/examples/#training"><span>LLM training</span><strong>Which eight GPUs should train together?</strong><span aria-hidden="true">→</span></a>
-      <a href="/examples/#kernel"><span>GPU kernel</span><strong>Why would one extra column help 32 threads?</strong><span aria-hidden="true">→</span></a>
-      <a href="/examples/#numa"><span>NUMA placement</span><strong>How much data has to cross CPU sockets?</strong><span aria-hidden="true">→</span></a>
+      <a href="/examples/#outage"><span>Rack failure</span><strong>Where can a 64-GPU job run if a rack fails?</strong><span aria-hidden="true">→</span></a>
     </div>
   </section>
   <section class="bounds reason how" aria-labelledby="begin">
     <div>
       <div class="overline">From design to code</div>
-      <h2 id="begin">Model it once. Query it as you code.</h2>
+      <h2 id="begin">One hardware model. Many ways to use it.</h2>
     </div>
     <div>
-      <p>Describe a system in structural Verilog, supply hardware facts and add Tcl constraints. CompuTwin builds a checked hardware model that engineers and coding agents can inspect.</p>
-      <div class="cmd"><div>Read a saved system model</div><pre><code>computwin target brief hall.graph</code></pre></div>
+      <p>Describe the parts and connections in structural Verilog. Add hardware specifications and Tcl constraints. CompuTwin checks the design and saves a model your team can query, whether the target is a microcontroller, a workstation or a cluster.</p>
+      <p>When a board revision moves a signal or a rack goes offline, update the model. Your agent can check what changed before it edits the code.</p>
+      <div class="cmd"><div>Inspect the example carrier board</div><pre><code>computwin target brief carrier.graph</code></pre></div>
       <div class="textlinks">
-        <a class="inline" href="/computwin/learning/coding-agent/">Use a coding agent <span aria-hidden="true">→</span></a>
+        <a class="inline" href="/computwin/learning/coding-agent/#trace-a-byte-on-a-circuit-board">Try it with your agent <span aria-hidden="true">→</span></a>
         <a class="inline" href="/computwin/learning/getting-started/">Build a system <span aria-hidden="true">→</span></a>
       </div>
     </div>
@@ -101,7 +107,7 @@
       <h2 id="source">Open-source licensing</h2>
     </div>
     <div>
-      <p>CompuTwin is licensed under MIT or Apache 2.0, at your choice. The project source is being reviewed for public release. You can already explore the examples and read the guide.</p>
+      <p>CompuTwin is licensed under MIT or Apache 2.0, at your choice. We’re reviewing the source for public release. The interactive examples and documentation are available now.</p>
       <div class="textlinks">
         <a class="inline" href="/LICENSE-MIT.txt">MIT license</a>
         <a class="inline" href="/LICENSE-APACHE.txt">Apache 2.0 license</a>

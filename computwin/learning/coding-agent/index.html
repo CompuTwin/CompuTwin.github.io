@@ -45,6 +45,8 @@
               <ul class="current">
                 <li class="toctree-l1 current"><a class="reference internal current" href="#">Use with a coding agent</a>
     <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#trace-a-byte-on-a-circuit-board">Trace a byte on a circuit board</a>
+    </li>
     <li class="toctree-l2"><a class="reference internal" href="#try-one-prompt">Try one prompt</a>
     </li>
     <li class="toctree-l2"><a class="reference internal" href="#check-the-answer">Check the answer</a>
@@ -128,7 +130,43 @@ its connections and use those facts in code. You can check its answer against
 the same snapshot. Any coding agent with permission to run local commands can
 do this through the CLI. An editor extension is optional.</p>
 <p><strong>Have a model already?</strong> <a href="#use-your-own-target">Use your own target</a>.
-If you want to write code immediately, <a href="../rank-placement/">map a simulation onto the Ironwood network</a>.</p>
+Start with a <a href="#trace-a-byte-on-a-circuit-board">circuit board</a>, a
+<a href="#try-one-prompt">server pair</a> or a <a href="../rank-placement/">simulation on the Ironwood network</a>.</p>
+<h2 id="trace-a-byte-on-a-circuit-board">Trace a byte on a circuit board<a class="headerlink" href="#trace-a-byte-on-a-circuit-board" title="Permanent link">&para;</a></h2>
+<p>Two XIAO ESP32-S3 boards plug into the same carrier. The host needs a reply
+from the board in socket 1. A scan of the host alone can miss which serial
+channel reaches that socket. Give your agent this task in the source tree.</p>
+<blockquote>
+<p>Build the XIAO UART carrier. Check whether host channel 0 can reach
+socket 1. Find the channel that does, trace the reply and tell me which
+receive and transmit pins to use in firmware. Show the evidence for each
+choice. Leave unmodeled details unknown.</p>
+</blockquote>
+<p>Run these commands from the repository root to check the answer. Use a new
+output directory for each build.</p>
+<pre><code class="language-sh">computwin build examples/designs/xiao-uart-cluster/design.v \
+  --require-checked -o /tmp/carrier.graph
+computwin target brief /tmp/carrier.graph
+computwin ports /tmp/carrier.graph 'carrier/sockets[1]/node'
+computwin trace /tmp/carrier.graph \
+  --from carrier/host/tx1 --to 'carrier/sockets[1]/node/D7'
+computwin trace /tmp/carrier.graph \
+  --from 'carrier/sockets[1]/node/D6' --to carrier/host/rx1
+</code></pre>
+<p>Try changing <code>tx1</code> to <code>tx0</code> in the first trace. CompuTwin reports no path.
+Channel 0 goes to socket 0. Channel 1 reaches socket 1 on D7, and D6 carries
+the reply. The <a href="https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/#hardware-overview">Seeed pin map</a>
+identifies D7 as GPIO44 and D6 as GPIO43.</p>
+<p>For example, if both ends use 115200 baud and 8N1, an Arduino ESP32 sketch
+can initialize the serial port in <code>setup()</code> with the receive pin first, as
+specified by the <a href="https://docs.espressif.com/projects/arduino-esp32/en/latest/libraries/serial.html">Espressif serial API</a>.</p>
+<pre><code class="language-cpp">constexpr int rxPin = 44;
+constexpr int txPin = 43;
+Serial1.begin(115200, SERIAL_8N1, rxPin, txPin);
+</code></pre>
+<p>The hardware model establishes connectivity. This example chooses the baud
+rate and framing. The trace length, power delivery and behavior of a physical
+board still need independent evidence.</p>
 <h2 id="try-one-prompt">Try one prompt<a class="headerlink" href="#try-one-prompt" title="Permanent link">&para;</a></h2>
 <p><a href="../setup/">Set up the CLI</a> and open your CompuTwin checkout in your agent.
 Give it the path from <code>command -v computwin</code> if it runs in a different shell.

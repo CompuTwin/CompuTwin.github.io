@@ -123,19 +123,21 @@
             <div class="section" itemprop="articleBody">
               
                 <h1 id="computwin">CompuTwin<a class="headerlink" href="#computwin" title="Permanent link">&para;</a></h1>
-<p>Describe a computer system once, from the datacenter down to a board, package
-or die. Engineers and coding agents can query the same saved model to see
-which parts are present, how they connect and what remains unknown.</p>
+<p>Model the hardware your code runs on. Your target might be a circuit board,
+a chip you designed in Verilog, a workstation or a data center. Engineers and
+coding agents can query the same saved model to see which parts are present,
+how they connect and what remains unknown.</p>
 <p>Try the interactive examples above in your browser. The following guides assume access to a source checkout.</p>
 <h2 id="use-computwin-with-your-coding-agent"><a href="learning/coding-agent/">Use CompuTwin with your coding agent</a><a class="headerlink" href="#use-computwin-with-your-coding-agent" title="Permanent link">&para;</a></h2>
-<p>Start with one prompt. Have your agent pick two servers for a pair of
-workers, then <a href="learning/rank-placement/">write and check a placement lookup</a>
-for a 64-processor network. If you already have a model,
+<p>Ask your agent <a href="learning/coding-agent/#trace-a-byte-on-a-circuit-board">which pin receives a byte</a>
+before it writes firmware, or have it <a href="learning/rank-placement/">choose where a simulation runs</a>
+on a 64-processor network. If you already have a model,
 <a href="learning/coding-agent/#use-your-own-target">connect it to your project</a>.</p>
 <h2 id="build-your-first-system"><a href="learning/getting-started/">Build your first system</a><a class="headerlink" href="#build-your-first-system" title="Permanent link">&para;</a></h2>
-<p><a href="learning/setup/">Set up the CLI</a>, then follow a cable through a small
-leaf-spine fabric. Continue into a rack, down to its chips and through the
-<code>site-to-die</code> example. Each build writes a queryable <code>model.sqlite</code>.</p>
+<p><a href="learning/setup/">Set up the CLI</a>, then <a href="samples/">pick a design</a>.
+You can start with a single board or follow a signal through switches, fiber,
+package pins and board traces in <code>site-to-die</code>. Each build writes a queryable
+<code>model.sqlite</code>.</p>
 <h2 id="compare-a-design-with-the-installation"><a href="samples/cutsheets/">Compare a design with the installation</a><a class="headerlink" href="#compare-a-design-with-the-installation" title="Permanent link">&para;</a></h2>
 <p>Bring in a CSV cable schedule or a NetBox observation. Compare it with the
 planned connections and review any differences before updating the design.</p>
@@ -202,5 +204,5 @@ each require their own evidence.</p>
 
 <!--
 MkDocs version : 1.6.1
-Build Date UTC : 2026-12-21 01:17:01.316401+00:00
+Build Date UTC : 2026-12-21 02:18:08.037968+00:00
 -->

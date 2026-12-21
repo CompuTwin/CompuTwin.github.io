@@ -61,6 +61,12 @@ h2{font-size:clamp(37px,3.5vw,59px)}
 footer{padding:45px 0;border-top:1px solid var(--line)}
 footer .brand{font-size:22px}
 footer p{font-size:15px}
+.circuit{align-items:center;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7%}
+.circuit h2{margin-bottom:.42em}
+.example-photo{position:relative;display:block}
+.example-photo img{display:block;width:119%;height:auto;margin-left:-10%;mask-image:linear-gradient(to bottom,transparent,#000 16%,#000 82%,transparent),linear-gradient(90deg,transparent 1%,#000 10%,#000 84%,transparent);mask-composite:intersect}
+@media(min-width:921px) and (prefers-reduced-motion:no-preference){.example-photo img{transition:transform .36s ease}.example-photo:hover img{transform:scale(1.028)}}
+@media(max-width:920px){.example-photo{width:94%;margin:0 auto 25px}.example-photo img{width:108%;margin-left:-4%}}
 @media(max-width:1100px){
  .bounds{width:91%}.hero-body{gap:3%;min-height:0;padding-block:80px}
  header{height:80px}
