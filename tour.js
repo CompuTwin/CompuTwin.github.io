@@ -2,10 +2,10 @@
 const points = {
   site:['One design for 1,152 GPUs.','Exterior of the modeled data center.'],
   hall:['Two rows hold 16 compute racks.','The hall opens to reveal two rows of equipment.'],
-  rack:['Rack 04 connects 72 GPUs over NVLink.','A row of populated racks labeled 02 through 06.'],
+  rack:['Nine NVLink switch trays connect 72 GPUs in Rack 04.','Rack 04 with 18 mint compute trays and nine gold NVLink switch trays.'],
   chassis:['A compute chassis slides out of Rack 04.','A compute chassis extends from Rack 04, exposing the board.'],
   board:['Four GPUs share this motherboard.','An illustrative motherboard with four GPU packages.'],
-  gpu:['Each GPU has a place in the model.','Close view of an illustrative GPU die.']
+  gpu:['Each GPU has a place in the hardware model.','Close view of an illustrative GPU die.']
 }
 const photo = document.getElementById('photo')
 const note = document.getElementById('fact')
