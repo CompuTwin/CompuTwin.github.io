@@ -17,196 +17,231 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="An open compute chassis in a row of server racks.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="/style.css?v=stories1">
+<link rel="stylesheet" href="/style.css?v=start3">
 <link rel="preload" href="/media/chassis.webp" as="image" fetchpriority="high">
-<script defer src="/tour.js?v=quickstart2"></script>
-<link rel="stylesheet" href="/hardware/start.css?v=2">
-<link rel="stylesheet" href="/film.css?v=stories1">
+<script defer src="/tour.js?v=start3"></script>
+<link rel="stylesheet" href="/hardware/start.css?v=start3">
+<link rel="stylesheet" href="/film.css?v=start3">
 <script defer src="/film.js?v=stories1"></script>
 </head>
 <body>
-<header class="bounds">
-  <a class="brand" href="/" aria-label="CompuTwin home"><img src="/mark.svg" height="29" width="26" alt="">CompuTwin</a>
-  <nav aria-label="Primary">
-    <a href="#examples">Examples</a>
-    <a href="/computwin/">Docs</a>
-    <a href="https://github.com/CompuTwin/computwin">Source</a>
-  </nav>
+<header class="masthead">
+  <div class="bounds bar">
+    <a class="brand" href="/" aria-label="CompuTwin home"><img src="/mark.svg" height="29" width="26" alt="">CompuTwin</a>
+    <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="primary-links" hidden>
+      <svg width="23" height="23" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <path d="M3 5h18 M3 12h18 M3 19h18"/><path d="M5 5l14 14 M5 19L19 5"/>
+      </svg>
+    </button>
+    <nav id="primary-links" aria-label="Primary">
+      <a href="#tour">Hardware tour</a>
+      <a href="#examples">Examples</a>
+      <a href="/computwin/">Docs</a>
+      <a href="https://github.com/CompuTwin/computwin">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+    <a class="cta" href="#get-started">Get started <span aria-hidden="true">→</span></a>
+  </div>
 </header>
 <main>
   <section class="hero">
     <div class="bounds hero-body">
       <div class="intro">
         <h1>Your agent knows the code.<br><em>Show it the hardware.</em></h1>
-        <p>CompuTwin models how your hardware connects, from a single chip to a data center. Every coding agent can query the same model as it writes code.</p>
-        <div class="actions">
-          <a class="cta" href="#get-started">Get started <span aria-hidden="true">→</span></a>
-          <a class="plain" href="#tour">Explore the hardware <span aria-hidden="true">↓</span></a>
+        <p>CompuTwin gives coding agents a shared model of your hardware. They can trace a signal on a board, spot false sharing or check which GPUs share a network.</p>
+        <div class="hero-install">
+          <div class="cmd step">
+            <div><span>Install CompuTwin</span><button type="button" aria-label="Copy Homebrew install command" data-copy-step><span>Copy</span></button></div>
+            <pre><code>brew install computwin/tap/computwin</code></pre>
+          </div>
+          <div class="compatibility">
+            <span>Apple silicon · macOS 14+</span>
+            <a href="/computwin/learning/setup/#build-the-current-cli">Linux setup <span aria-hidden="true">↗</span></a>
+          </div>
         </div>
       </div>
-      <a class="film-link" href="https://youtu.be/-j7nF7nXoC0" aria-label="Watch the CompuTwin overview, 1 minute 30 seconds" data-film="Model your machine. Optimize the code.">
+      <a class="film-link" href="https://youtu.be/-j7nF7nXoC0" aria-label="Watch the overview of CompuTwin, 1 minute 30 seconds" data-film="Model your machine. Optimize the code.">
         <img src="/media/gpu.webp" width="1400" height="1050" alt="" fetchpriority="high">
         <span class="play"><svg width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M9 5Q9 3 11 4L29 15Q31 16 29 17L11 28Q9 29 9 27Z"/></svg></span>
-        <span class="film-caption">Watch the film <small>1:30</small></span>
+        <span class="film-caption">Watch the overview <small>1:30</small></span>
       </a>
     </div>
   </section>
-  <section class="bounds reason hardware" aria-labelledby="tour">
-    <div>
-      <div class="overline">Interactive tour</div>
-      <h2 id="tour">From a data center to a single GPU.</h2>
-      <p>Follow the connections your coding agent can query. Select a level to see how GPUs share a board and how NVLink connects them across a rack.</p>
+  <section class="hardware" aria-labelledby="tour">
+    <div class="bounds tour-body">
+      <div class="tour-intro">
+        <div class="overline">Interactive tour</div>
+        <h2 id="tour">From a data center to a single GPU.</h2>
+        <p>Pick a level to see what your coding agent can query, from the racks in a hall to the GPUs on a board.</p>
+      </div>
+      <div class="levels" id="levels" role="group" aria-label="View a different level of the model">
+        <button aria-pressed="false" data-level="site">Site</button>
+        <button aria-pressed="false" data-level="hall">Hall</button>
+        <button aria-pressed="false" data-level="rack">Rack</button>
+        <button aria-pressed="true" data-level="chassis">Chassis</button>
+        <button aria-pressed="false" data-level="board">Board</button>
+        <button aria-pressed="false" data-level="gpu">GPU</button>
+      </div>
+      <figure class="tour" aria-label="Explore a modeled data center">
+        <div class="picture">
+          <img width="1400" height="1050" loading="lazy" id="photo" alt="A compute chassis slides out of Rack 04 to reveal a board with four GPUs." src="/media/chassis.webp">
+        </div>
+        <figcaption><p id="fact" aria-live="polite">A compute chassis slides out of Rack 04.</p></figcaption>
+      </figure>
       <div class="tour-films">
         <a class="watch" href="https://youtu.be/J8JAsWmiYMg" data-film="From a data hall to a GPU" aria-label="Watch the hardware tour, 1 minute"><span>Watch the hardware tour</span><small>1:00</small></a>
         <a class="watch" href="https://youtu.be/4JRoRzOUemQ" data-film="Can 16 inference racks run on 1.5 MW?" aria-label="Watch “Can 16 racks run on 1.5 MW?”, 1 minute"><span>Can 16 racks run on 1.5 MW?</span><small>1:00</small></a>
       </div>
     </div>
-      <figure class="tour" aria-label="Explore a modeled data center">
-        <div class="picture">
-          <img width="1400" height="1050" loading="lazy" id="photo" alt="A compute chassis slides out of Rack 04 to reveal a board with four GPUs." src="/media/chassis.webp">
-        </div>
-        <figcaption>
-          <div class="levels" id="levels" role="group" aria-label="View a different level of the model">
-            <button aria-pressed="false" data-level="site">Site</button>
-            <button aria-pressed="false" data-level="hall">Hall</button>
-            <button aria-pressed="false" data-level="rack">Rack</button>
-            <button aria-pressed="true" data-level="chassis">Chassis</button>
-            <button aria-pressed="false" data-level="board">Board</button>
-            <button aria-pressed="false" data-level="gpu">GPU</button>
+  </section>
+  <section class="quick" aria-labelledby="get-started">
+    <div class="bounds">
+      <div class="quick-head">
+        <div class="overline">Quick start</div>
+        <h2 id="get-started">Bring your own hardware.</h2>
+        <p>Build a local model once. Every coding agent can use it to check assumptions and test changes on your machine.</p>
+      </div>
+      <div class="setup">
+        <div class="install">
+          <h3><span class="num">1</span> Install the CLI</h3>
+          <p>On Apple silicon with macOS 14+, run this Homebrew command in Terminal.</p>
+          <div class="cmd step">
+            <div><span>Install CompuTwin</span><button type="button" aria-label="Copy install computwin command" data-copy-step><span>Copy</span></button></div>
+            <pre><code>brew install computwin/tap/computwin</code></pre>
           </div>
-          <p id="fact" aria-live="polite">A compute chassis slides out of Rack 04.</p>
-        </figcaption>
-      </figure>
-  </section>
-  <section class="bounds reason quick" aria-labelledby="get-started">
-    <div>
-      <div class="overline">Quick start · Apple silicon · macOS 14+</div>
-      <h2 id="get-started">Bring your own hardware.</h2>
-      <p>Start with the computer you’re using. Give your coding agent a model of its CPU, caches and memory so it can check assumptions against your hardware.</p>
-      <div class="cmd step"><div><span>Install CompuTwin</span><button type="button" aria-label="Copy install computwin command" data-copy-step>Copy</button></div><pre><code>brew install computwin/tap/computwin</code></pre></div>
-      <p>Run the import once in your project folder. Your hardware model stays local and works across coding agents.</p>
-      <div class="textlinks">
-        <a class="inline" href="/computwin/learning/hardware/">Import guide →</a>
-        <a class="inline" href="/computwin/learning/setup/#upgrade-the-preview">Upgrade the CLI</a>
-        <a class="inline" href="/computwin/learning/setup/#build-the-current-cli">Linux setup</a>
+          <div class="textlinks">
+            <a class="inline" href="/computwin/learning/hardware/">Import guide →</a>
+            <a class="inline" href="/computwin/learning/setup/#upgrade-the-preview">Upgrade the CLI</a>
+            <a class="inline" href="/computwin/learning/setup/#build-the-current-cli">Linux setup</a>
+          </div>
+          <p class="cli-help">Missing the import command? <a href="/computwin/learning/setup/#check-which-cli-runs">Check which CLI runs</a>.</p>
+        </div>
+        <fieldset class="sources">
+          <legend><span class="num">2</span> Import your hardware</legend>
+          <input id="devbox" type="radio" name="source" checked><label for="devbox">This Mac</label>
+          <input id="kube" type="radio" name="source"><label for="kube">Kubernetes</label>
+          <input id="csv" type="radio" name="source"><label for="csv">Cable sheet</label>
+          <div class="machine">
+            <div class="cmd step"><div><span>Import this Mac</span><button type="button" aria-label="Copy import this mac command" data-copy-step><span>Copy</span></button></div><pre><code>computwin import local</code></pre></div>
+            <p>Run this in your project folder. If you already have <code>my-computer/host.graph</code>, use it with the prompt below.</p>
+            <blockquote class="step prompt">
+              <div><b>Ask your coding agent</b><button type="button" aria-label="Copy agent prompt" data-copy-step><span>Copy</span></button></div>
+              <span class="prompt-text">Find a performance bottleneck in this project. Run <code>computwin target brief my-computer/host.graph</code> and use a hardware fact to guide an optimization. Benchmark before and after. Verify that the results still match.</span>
+            </blockquote>
+            <a class="watch" href="https://youtu.be/Fktzgq_a0Jo" data-film="Know your computer · Find false sharing on a Mac" aria-label="Watch “Find false sharing on a Mac”, 1 minute"><span>Find false sharing on a Mac</span><small>1:00</small></a>
+          </div>
+          <div class="cluster">
+            <div class="cmd step"><div><span>Preview Linux nodes</span><button type="button" aria-label="Copy preview linux nodes command" data-copy-step><span>Copy</span></button></div><pre><code>computwin import kubernetes -l kubernetes.io/os=linux</code></pre></div>
+            <p>Uses your current kubectl context. You need permission to list nodes and read the kube-system namespace. The preview shows node identities. Physical wiring stays unknown.</p>
+            <p>Review the changes before saving a local design. <a href="/computwin/learning/hardware/#kubernetes">How to accept a node inventory →</a></p>
+          </div>
+          <div class="sheet">
+            <div class="cmd step"><div><span>Import a cable sheet</span><button type="button" aria-label="Copy import a cable sheet command" data-copy-step><span>Copy</span></button></div><pre><code>computwin import sheet links.csv --devices devices.json</code></pre></div>
+            <p>Put the cable list and device roles in your project folder. Leave unmeasured lengths blank. Start with your own data or try these sample files.</p>
+            <p><a href="/hardware/links.csv" download>links.csv ↓</a> &nbsp; <a href="/hardware/devices.json" download>devices.json ↓</a></p>
+            <p>Review <code>network/TODO.md</code> for missing facts. With the sample, ask your agent which server loses both links if switch <code>tor-a</code> goes offline.</p>
+          </div>
+        </fieldset>
       </div>
-      <p class="cli-help">Missing the import command? <a href="/computwin/learning/setup/#check-which-cli-runs">Check which CLI runs</a>.</p>
     </div>
-    <fieldset class="sources">
-      <legend>What do you want to import?</legend>
-      <input id="devbox" type="radio" name="source" checked><label for="devbox">This Mac</label>
-      <input id="kube" type="radio" name="source"><label for="kube">Kubernetes</label>
-      <input id="csv" type="radio" name="source"><label for="csv">Cable sheet</label>
-      <div class="machine">
-        <div class="cmd step"><div><span>Import this Mac</span><button type="button" aria-label="Copy import this mac command" data-copy-step>Copy</button></div><pre><code>computwin import local</code></pre></div>
-        <p>Already have <code>my-computer/host.graph</code>? Reuse it below.</p>
-        <blockquote class="step prompt">
-          <div><b>Ask your coding agent</b><button type="button" aria-label="Copy agent prompt" data-copy-step>Copy</button></div>
-          <span class="prompt-text">Find a performance bottleneck in this project. Run <code>computwin target brief my-computer/host.graph</code> and use a hardware fact to guide an optimization. Benchmark before and after. Verify that the results still match.</span>
-        </blockquote>
-        <a class="watch" href="https://youtu.be/Fktzgq_a0Jo" data-film="Know your computer · Find false sharing on a Mac" aria-label="Watch “Find false sharing on a Mac”, 1 minute"><span>Find false sharing on a Mac</span><small>1:00</small></a>
-      </div>
-      <div class="cluster">
-        <div class="cmd step"><div><span>Preview Linux nodes</span><button type="button" aria-label="Copy preview linux nodes command" data-copy-step>Copy</button></div><pre><code>computwin import kubernetes -l kubernetes.io/os=linux</code></pre></div>
-        <p>Uses your current kubectl context. You need permission to list nodes and read the kube-system namespace. The preview shows node identities. Physical wiring stays unknown.</p>
-        <p>Review the changes before saving a local design. <a href="/computwin/learning/hardware/#kubernetes">How to accept a node inventory →</a></p>
-      </div>
-      <div class="sheet">
-        <div class="cmd step"><div><span>Import a cable sheet</span><button type="button" aria-label="Copy import a cable sheet command" data-copy-step>Copy</button></div><pre><code>computwin import sheet links.csv --devices devices.json</code></pre></div>
-        <p>Put the cable list and device roles in your project folder. Leave unmeasured lengths blank. Start with your own data or try these sample files.</p>
-        <p><a href="/hardware/links.csv" download>links.csv ↓</a> &nbsp; <a href="/hardware/devices.json" download>devices.json ↓</a></p>
-        <p>Review <code>network/TODO.md</code> for missing facts. With the sample, ask your agent which server loses both links if switch <code>tor-a</code> goes offline.</p>
-      </div>
-      <span class="copy-status" role="status"></span>
-    </fieldset>
   </section>
-  <section class="bounds reason circuit" aria-labelledby="model">
+  <section class="bounds circuit" aria-labelledby="model">
     <a class="example-photo" href="/examples/#board" aria-label="Explore the two-board carrier">
       <img width="1400" height="1050" loading="lazy" src="/media/carrier.webp" alt="A host controller and two XIAO ESP32-S3 boards on the example carrier.">
     </a>
     <div>
-      <div class="overline">Board firmware</div>
+      <div class="overline">Try it in your browser · Board firmware</div>
       <h2 id="model">Which pin receives the signal?</h2>
-      <p>Your coding agent can see two serial ports. It may have no idea which one reaches the board you want. The answer is in the copper traces on the carrier.</p>
-      <p>Follow a trace to the second board and see which pins the firmware uses to receive a byte and send one back.</p>
+      <p>Two boards. Two serial ports. Your code sends a byte, but the second board stays silent. Follow the copper traces to find the right channel and choose the pins for a reply.</p>
       <div class="textlinks">
-        <a class="inline" href="/examples/#board">Trace the circuit board <span aria-hidden="true">→</span></a>
+        <a class="outline" href="/examples/#board">Trace the circuit board <span aria-hidden="true">→</span></a>
         <a class="watch" href="https://youtu.be/t17FZ2guRE8" data-film="Follow a byte across the circuit board" aria-label="Watch “Follow a byte”, 40 seconds"><span>Follow a byte</span><small>0:40</small></a>
       </div>
     </div>
   </section>
-  <section class="bounds cases" aria-labelledby="examples">
-    <div class="overline">Interactive examples</div>
-    <h2 id="examples">What are you building?</h2>
-    <p>Choose a question to try an example, or watch a short film. You can run each example locally or copy a task for your coding agent.</p>
-    <a href="/computwin/learning/runnable-examples/" class="inline">See all nine commands and prompts →</a>
-    <div class="links">
-      <div class="story">
-        <a class="demo" href="/examples/#board"><span>Circuit board</span><strong>Which pins should the firmware use?</strong><span aria-hidden="true">→</span></a>
-        <a class="watch" href="https://youtu.be/t17FZ2guRE8" data-film="Follow a byte across the circuit board" aria-label="Watch “Follow a byte”, 40 seconds"><span>Follow a byte</span><small>0:40</small></a>
+  <section class="cases" aria-labelledby="examples">
+    <div class="bounds">
+      <div class="case-head">
+        <div>
+          <div class="overline">Interactive examples</div>
+          <h2 id="examples">What are you building?</h2>
+        </div>
+        <div>
+          <p>Pick a question to explore in your browser. Then run the example locally or copy a task for your coding agent.</p>
+          <a href="/computwin/learning/runnable-examples/" class="inline">See all nine commands and prompts →</a>
+        </div>
       </div>
-      <div class="story">
-        <a class="demo" href="/examples/#mesh"><span>RISC-V chip</span><strong>Can a core keep this write in local memory?</strong><span aria-hidden="true">→</span></a>
-      </div>
-      <div class="story">
-        <a class="demo" href="/examples/#kernel"><span>GPU kernel</span><strong>How can one extra column help 32 threads?</strong><span aria-hidden="true">→</span></a>
-      </div>
-      <div class="story">
-        <a class="demo" href="/examples/#numa"><span>CPU sockets</span><strong>Which tasks should share a socket?</strong><span aria-hidden="true">→</span></a>
-        <a class="watch" href="https://youtu.be/K21Tzm7vP5A" data-film="Move a worker closer to its index" aria-label="Watch “Keep lookups local”, 1 minute"><span>Keep lookups local</span><small>1:00</small></a>
-      </div>
-      <div class="story">
-        <a class="demo" href="/examples/#signal"><span>Hardware design</span><strong>Which chips lose power when a component fails?</strong><span aria-hidden="true">→</span></a>
-        <a class="watch" href="https://youtu.be/4pd_MiqWiGw" data-film="From a Verilog port to a physical circuit" aria-label="Watch “Trace a Verilog signal”, 1 minute"><span>Trace a Verilog signal</span><small>1:00</small></a>
-      </div>
-      <div class="story">
-        <a class="demo" href="/examples/#shared"><span>Shared model</span><strong>What do three coding agents learn from one cable change?</strong><span aria-hidden="true">→</span></a>
-        <a class="watch" href="https://youtu.be/K6xiviH0xeo" data-film="One cable change, three coding agents" aria-label="Watch “One edit, three agents”, 48 seconds"><span>One edit, three agents</span><small>0:48</small></a>
-      </div>
-      <div class="story">
-        <a class="demo" href="/examples/#inference"><span>LLM inference</span><strong>Will a 405B language model fit on two GPUs?</strong><span aria-hidden="true">→</span></a>
-        <a class="watch" href="https://youtu.be/PqKyvX0n24Y" data-film="What vLLM can see · Two GPUs out of 72" aria-label="Watch “What vLLM can see”, 1 minute"><span>What vLLM can see</span><small>1:00</small></a>
-      </div>
-      <div class="story">
-        <a class="demo" href="/examples/#training"><span>LLM training</span><strong>Which eight GPUs should train together?</strong><span aria-hidden="true">→</span></a>
-        <a class="watch" href="https://youtu.be/J8JAsWmiYMg" data-film="Move a 64-GPU training job after a rack failure" aria-label="Watch “A 64-GPU training job”, 1 minute"><span>A 64-GPU training job</span><small>1:00</small></a>
-      </div>
-      <div class="story">
-        <a class="demo" href="/examples/#outage"><span>Rack failure</span><strong>Where can a 64-GPU job run if a rack fails?</strong><span aria-hidden="true">→</span></a>
-        <a class="watch" href="https://youtu.be/kTFbxm3snsg" data-film="A rack fails. Where can eight inference replicas run?" aria-label="Watch “Eight inference replicas”, 1 minute"><span>Eight inference replicas</span><small>1:00</small></a>
+      <div class="links">
+        <div class="story">
+          <a class="demo" href="/examples/#board"><span>Circuit board</span><strong>Which pins should the firmware use?</strong><span aria-hidden="true">→</span></a>
+          <a class="watch" href="https://youtu.be/t17FZ2guRE8" data-film="Follow a byte across the circuit board" aria-label="Watch “Follow a byte”, 40 seconds"><span>Follow a byte</span><small>0:40</small></a>
+        </div>
+        <div class="story">
+          <a class="demo" href="/examples/#mesh"><span>RISC-V chip</span><strong>Can a core keep this write in local memory?</strong><span aria-hidden="true">→</span></a>
+        </div>
+        <div class="story">
+          <a class="demo" href="/examples/#kernel"><span>GPU kernel</span><strong>How can one extra column help 32 threads?</strong><span aria-hidden="true">→</span></a>
+        </div>
+        <div class="story">
+          <a class="demo" href="/examples/#numa"><span>CPU sockets</span><strong>Which tasks should share a socket?</strong><span aria-hidden="true">→</span></a>
+          <a class="watch" href="https://youtu.be/K21Tzm7vP5A" data-film="Move a worker closer to its index" aria-label="Watch “Keep lookups local”, 1 minute"><span>Keep lookups local</span><small>1:00</small></a>
+        </div>
+        <div class="story">
+          <a class="demo" href="/examples/#signal"><span>Hardware design</span><strong>Which chips lose power when a component fails?</strong><span aria-hidden="true">→</span></a>
+          <a class="watch" href="https://youtu.be/4pd_MiqWiGw" data-film="From a Verilog port to a physical circuit" aria-label="Watch “Trace a Verilog signal”, 1 minute"><span>Trace a Verilog signal</span><small>1:00</small></a>
+        </div>
+        <div class="story">
+          <a class="demo" href="/examples/#shared"><span>Shared model</span><strong>What do three coding agents learn from one cable change?</strong><span aria-hidden="true">→</span></a>
+          <a class="watch" href="https://youtu.be/K6xiviH0xeo" data-film="One cable change, three coding agents" aria-label="Watch “One edit, three agents”, 48 seconds"><span>One edit, three agents</span><small>0:48</small></a>
+        </div>
+        <div class="story">
+          <a class="demo" href="/examples/#inference"><span>LLM inference</span><strong>Will a 405B language model fit on two GPUs?</strong><span aria-hidden="true">→</span></a>
+          <a class="watch" href="https://youtu.be/PqKyvX0n24Y" data-film="What vLLM can see · Two GPUs out of 72" aria-label="Watch “What vLLM can see”, 1 minute"><span>What vLLM can see</span><small>1:00</small></a>
+        </div>
+        <div class="story">
+          <a class="demo" href="/examples/#training"><span>LLM training</span><strong>Which eight GPUs should train together?</strong><span aria-hidden="true">→</span></a>
+          <a class="watch" href="https://youtu.be/J8JAsWmiYMg" data-film="Move a 64-GPU training job after a rack failure" aria-label="Watch “A 64-GPU training job”, 1 minute"><span>A 64-GPU training job</span><small>1:00</small></a>
+        </div>
+        <div class="story">
+          <a class="demo" href="/examples/#outage"><span>Rack failure</span><strong>Where can a 64-GPU job run if a rack fails?</strong><span aria-hidden="true">→</span></a>
+          <a class="watch" href="https://youtu.be/kTFbxm3snsg" data-film="A rack fails. Where can eight inference replicas run?" aria-label="Watch “Eight inference replicas”, 1 minute"><span>Eight inference replicas</span><small>1:00</small></a>
+        </div>
       </div>
     </div>
   </section>
-  <section class="bounds reason how" aria-labelledby="begin">
-    <div>
+  <section class="how" aria-labelledby="begin">
+    <div class="bounds">
       <div class="overline">From design to code</div>
       <h2 id="begin">One hardware model for every coding agent.</h2>
-      <a class="watch" href="https://youtu.be/K6xiviH0xeo" data-film="One cable change, three coding agents" aria-label="Watch “One edit, three agents”, 48 seconds"><span>One edit, three agents</span><small>0:48</small></a>
-    </div>
-    <div>
-      <p>Describe the parts and connections in structural Verilog. Add hardware specifications and Tcl constraints. CompuTwin checks the design and saves a model your team can query, whether the target is a microcontroller, a workstation or a cluster.</p>
-      <p>Maintain the design in one place. Your firmware agent can look up a pin while another agent traces network paths or checks which chips share a power supply. When the wiring changes, edit the design once, rebuild the model and share the update.</p>
+      <p>Describe parts and connections in Verilog. Add specifications and Tcl constraints. CompuTwin checks the design and builds a model your whole team can query.</p>
+      <div class="agent-map">
+        <div class="shared"><img src="/mark.svg" height="26" width="23" alt="">Shared hardware model</div>
+        <ul class="agent-queries">
+          <li><strong>Firmware agent</strong>Which pin receives this byte?</li>
+          <li><strong>Network agent</strong>Which cable connects these racks?</li>
+          <li><strong>Reliability agent</strong>Which chips share a power supply?</li>
+        </ul>
+      </div>
+      <p>When the wiring changes, update the design once, rebuild and share the new model with every agent.</p>
       <div class="textlinks">
+        <a class="watch" href="https://youtu.be/K6xiviH0xeo" data-film="One cable change, three coding agents" aria-label="Watch “One edit, three agents”, 48 seconds"><span>One edit, three agents</span><small>0:48</small></a>
         <a class="inline" href="/examples/#board">Get the board prompt <span aria-hidden="true">→</span></a>
         <a class="inline" href="/computwin/learning/getting-started/">Build a system <span aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
-  <section class="bounds reason release" aria-labelledby="source">
+  <section class="bounds release" aria-labelledby="source">
     <div>
-      <div class="overline">Source code</div>
-      <h2 id="source">Open-source licensing</h2>
+      <h2 id="source">Open source</h2>
+      <p>Use CompuTwin under the MIT or Apache 2.0 license.</p>
     </div>
-    <div>
-      <p>CompuTwin is licensed under MIT or Apache 2.0, at your choice. Build the CLI from source and try the included designs on your own machine.</p>
-      <div class="textlinks">
-        <a class="inline" href="https://github.com/CompuTwin/computwin">View on GitHub</a>
-        <a class="inline" href="https://github.com/CompuTwin/computwin/archive/refs/heads/main.zip">Download source</a>
-        <a class="inline" href="/LICENSE-MIT.txt">MIT license</a>
-        <a class="inline" href="/LICENSE-APACHE.txt">Apache 2.0 license</a>
-      </div>
+    <div class="textlinks">
+      <a class="inline" href="https://github.com/CompuTwin/computwin">View on GitHub</a>
+      <a class="inline" href="https://github.com/CompuTwin/computwin/archive/refs/heads/main.zip">Download source</a>
+      <a class="inline" href="/LICENSE-MIT.txt">MIT license</a>
+      <a class="inline" href="/LICENSE-APACHE.txt">Apache 2.0 license</a>
     </div>
   </section>
+  <span class="copy-status" role="status"></span>
 </main>
 <footer class="bounds">
   <a class="brand" href="/"><img src="/mark.svg" height="23" width="21" alt="">CompuTwin</a>

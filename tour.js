@@ -27,25 +27,65 @@ function highlight(tab){
 }
 tabs.forEach(tab=>tab.addEventListener('click',()=>highlight(tab)))
 
+const menu = document.querySelector('.menu-toggle')
+const masthead = document.querySelector('.masthead')
+function closeMenu() {
+  menu.setAttribute('aria-expanded', 'false')
+}
+menu.hidden = false
+menu.addEventListener('click', () => {
+  menu.setAttribute('aria-expanded', String(menu.getAttribute('aria-expanded') !== 'true'))
+})
+document.addEventListener('click', event => {
+  if (!menu.contains(event.target)) closeMenu()
+})
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+    closeMenu()
+    menu.focus()
+  }
+})
+masthead.addEventListener('focusout', event => {
+  if (event.relatedTarget && !masthead.contains(event.relatedTarget)) closeMenu()
+})
+matchMedia('(max-width: 740px)').addEventListener('change', closeMenu)
+
+const copyStatus = document.querySelector('.copy-status')
+let resetCopy
 
 document.querySelectorAll('[data-copy-step]').forEach(button => {
+  const step = button.closest('.step')
+  const source = step.querySelector('.prompt-text, code')
+  const label = button.querySelector('span')
+  const isPrompt = source.classList.contains('prompt-text')
+  const item = isPrompt ? 'Prompt' : 'Command'
+
   button.addEventListener('click', async () => {
-    const code = button.closest('.step').querySelector('.prompt-text, code');
-    const isPrompt = code.classList.contains('prompt-text');
-    const status = document.querySelector('.copy-status');
     try {
-      await navigator.clipboard.writeText(code.textContent);
-      status.textContent = isPrompt ? 'Prompt copied.' : 'Command copied.';
-      button.textContent = 'Copied';
+      await navigator.clipboard.writeText(source.textContent)
+      resetCopy?.()
+      button.dataset.state = 'copied'
+      label.textContent = 'Copied'
+      copyStatus.textContent = item + ' copied.'
     } catch {
-      const range = document.createRange();
-      range.selectNodeContents(code);
-      const selection = window.getSelection();
-      selection.removeAllRanges();
-      selection.addRange(range);
-      status.textContent = (isPrompt ? 'Prompt' : 'Command') + ' selected. Use your keyboard to copy.';
-      button.textContent = 'Press ⌘C';
+      resetCopy?.()
+      const selection = window.getSelection()
+      const range = document.createRange()
+      range.selectNodeContents(source)
+      selection.removeAllRanges()
+      selection.addRange(range)
+      button.dataset.state = 'selected'
+      label.textContent = 'Selected'
+      copyStatus.classList.add('manual')
+      copyStatus.textContent = item + ' selected. Use your device’s Copy command.'
     }
-    setTimeout(() => { button.textContent = 'Copy'; status.textContent = ''; }, 3200);
-  });
-});
+    const timer = setTimeout(() => resetCopy(), 3200)
+    resetCopy = () => {
+      clearTimeout(timer)
+      delete button.dataset.state
+      label.textContent = 'Copy'
+      copyStatus.classList.remove('manual')
+      copyStatus.textContent = ''
+    }
+  })
+})

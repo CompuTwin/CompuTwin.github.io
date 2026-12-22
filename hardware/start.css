@@ -1,19 +1,87 @@
-.sources{min-width:0;border:0;padding:0;margin:0;position:relative;overflow-wrap:anywhere}
-.sources legend{font-size:1.25rem;font-weight:600;margin-bottom:16px;padding:0}
+/* The same copyable command is available in the intro and in setup. */
+.cmd{background:#0c1f2d;color:#d6e8f1;border:1px solid #305164;overflow:hidden;border-radius:11px}
+.cmd>div{font-size:15px;padding:6px 11px 6px 19px;border-bottom:1px solid #274052}
+.cmd>div>span{font-weight:570;line-height:1.22}
+.cmd pre{background:#020b12;line-height:1.25;padding:16px 19px}
+.cmd code{user-select:all;-webkit-user-select:all;font:clamp(13px,1.1vw,16px)/1.5 ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;letter-spacing:-.018em;color:#76ffe5;white-space:pre-wrap;overflow-wrap:anywhere}
+.step>div{display:flex;align-items:center;justify-content:space-between;gap:9px}
+.step button{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid #466677;border-radius:7px;padding:8px 14px;min-height:44px;background:#122d3a;color:var(--mint);font-size:15px;font-weight:610;line-height:1}
+.step button:hover{background:#1b454e;border-color:#69d5ca}
+.hero-install .cmd{border-color:#386070;box-shadow:0 10px 30px #0002}
+.hero-install .cmd button{color:#041c21;background:var(--mint);border-color:var(--mint)}
+.hero-install .cmd button:hover{background:#adffed}
+.step button::before{content:"";width:16px;height:16px;background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='1.9'%3E%3Crect x='7' y='7' width='11' height='11' rx='2'/%3E%3Cpath d='M12 5V4Q12 2 10 2H4Q2 2 2 4V10Q2 12 4 12H5'/%3E%3C/svg%3E") no-repeat center/contain}
+.step button[data-state=selected]::before{display:none}
+.step button[data-state=copied]::before{mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 10 5 5 9-11'/%3E%3C/svg%3E") no-repeat center/contain}
+.copy-status{position:absolute;clip-path:inset(50%);overflow:hidden;width:1px;height:1px;white-space:nowrap}
+
+/* Setup */
+.quick{--ink:#071e29;--accent:#006256;background:#e9f6f4;color:var(--ink);color-scheme:light;padding-block:var(--section)}
+.quick .overline{color:var(--accent)}
+.quick p,.sources .prompt-text{color:#304e58;font-size:clamp(16px,1.24vw,19px);line-height:1.55}
+.quick a,.quick a:hover{color:var(--accent)}
+.quick a:hover,.quick p a{text-underline-offset:4px;text-decoration:underline}
+.quick a:hover{color:#003c36}
+.quick a:focus-visible,.prompt button:focus-visible{outline-color:var(--accent)}
+.quick-head{margin-bottom:41px}
+.quick-head p{margin-top:16px;max-width:65ch;font-size:clamp(17px,1.4vw,22px)}
+.setup{display:grid;grid-template-columns:minmax(0,44fr) minmax(0,49fr);gap:7%}
+.setup h3,.sources legend{display:flex;align-items:center;gap:12px;margin-bottom:20px;font-size:clamp(23px,1.8vw,29px);line-height:1.22;font-weight:620;letter-spacing:-.03em;padding:0}
+.num{display:inline-grid;place-items:center;flex:none;width:33px;height:33px;border-radius:50%;font-size:17px;font-weight:650;letter-spacing:0;color:var(--mint);background:var(--ink)}
+.setup .cmd{margin-top:20px;border-color:#173847}
+.setup .textlinks{margin-top:16px;gap:0 22px}
+.setup .cli-help{font-size:15px;margin-top:6px}
+.sources{border:0;padding:0;margin:0;min-width:0;position:relative;overflow-wrap:anywhere}
 .sources input{position:absolute;opacity:0;width:1px;height:1px}
-.sources label{display:inline-block;cursor:pointer;padding:10px 2%;font-weight:600;color:var(--dim);border-bottom:2px solid var(--line);font-size:clamp(14px,1.3vw,18px)}
-.sources input:checked+label{border-color:var(--mint);color:var(--mint);background:linear-gradient(transparent,#69ffe012)}
-.sources input:focus-visible+label{outline:2px solid var(--mint)}
+.sources label{display:inline-block;cursor:pointer;padding:8px 3%;font-weight:580;color:#365866;border-bottom:2px solid #bfd7d6;font-size:clamp(15px,1.21vw,18px)}
+.sources input:checked+label{color:#00584e;border-color:#008976;background:linear-gradient(transparent,#38bc9a20)}
+.sources label:hover{color:var(--ink);border-color:var(--ink)}
+.sources input:focus-visible+label{outline:3px solid var(--accent);outline-offset:3px}
 .sources>div{display:none}
 #devbox:checked~.machine,#kube:checked~.cluster,#csv:checked~.sheet{display:block}
-.sources blockquote{margin:24px 0 0;padding:0 0 0 18px;border-left:2px solid var(--mint);color:var(--dim)}
-.sources b{display:block;color:var(--white);margin-bottom:6px}
-.quick .sources .step:first-child{margin-top:24px}
-.quick .sources p code{font-size:.88em}
-@media(max-width:920px){.sources{margin-top:36px}}
-@media(max-width:380px){.sources label{font-size:13px;padding-inline:1%}}
+.sources p{margin-top:16px}
+.sources p code,.sources .prompt-text code{font:.9em ui-monospace,"SFMono-Regular",Menlo,monospace;color:#004b49;overflow-wrap:anywhere}
+.sources .prompt{margin-top:21px;padding:0 0 0 20px;border-left:3px solid #208f7b}
+.sources .prompt>div{margin-bottom:8px}
+.sources .prompt b{line-height:1.18;font-weight:620;font-size:18px;letter-spacing:-.02em}
+.sources .prompt button{border-color:#9cbdb6;color:var(--accent);background:transparent}
+.sources .prompt button:hover{background:#d6eeea}
+.sources .watch small{color:#365866}
+.sources .watch::before{background:currentColor}
 
-.quick .cli-help{margin-top:22px;font-size:1rem;color:var(--dim)}
-.sources .prompt b{margin:0}
-.sources .prompt button{font-size:14px}
-.sources .prompt-text code{font: .9em ui-monospace,"SFMono-Regular",Menlo,monospace;color:var(--mint);overflow-wrap:anywhere}
+@media(max-width:1100px){.setup{grid-template-columns:minmax(0,45fr) minmax(0,50fr);gap:5%}.setup .textlinks{gap:0 17px}}
+@media(max-width:820px){
+  .setup{display:block}
+  .quick-head{margin-bottom:28px}
+  .sources{margin-top:35px}
+  .setup h3,.sources legend{margin-bottom:15px}
+  .setup .textlinks{margin-top:12px}
+  .cmd code{font-size:15px}
+}
+@media(max-width:590px){
+  .step button{padding:7px 11px;font-size:14px;gap:6px}
+  .cmd>div{padding:5px 9px 5px 14px;font-size:14px}
+  .cmd pre{padding:15px 14px}
+  .cmd code{font-size:clamp(11.5px,3.68vw,15px)}
+  .sources .prompt{padding-left:14px}
+  .setup .textlinks{gap:0 15px}
+  .setup .textlinks .inline{font-size:15px}
+  .sources label{font-size:14px;padding-inline:2%}
+}
+@media(max-width:365px){
+  .cmd pre{padding-inline:11px}
+  .sources .prompt b{font-size:16px}
+  .sources label{font-size:13px;padding-inline:1.5%}
+}
+
+@media(min-width:821px){
+  .install>p:first-of-type{min-height:3.1em}
+  .sources label{display:inline-flex;align-items:center;font-size:clamp(16px,1.24vw,19px);height:3.1em}
+}
+@media(min-width:540px) and (max-width:744px) and (max-height:550px){
+  .hero-install .cmd code{font-size:clamp(11px,2.06vw,14px)}
+  .hero-install .cmd pre{padding:13px 10px}
+  .hero-install .cmd>div{font-size:14px;padding:4px 7px 4px 11px}
+  .hero-install .step button{font-size:14px;padding:6px 8px}
+}
+.copy-status.manual{position:fixed;inset:auto 50% 20px auto;transform:translateX(50%);z-index:4;width:max-content;max-width:90vw;height:auto;clip-path:none;overflow:visible;white-space:normal;padding:11px 17px;border-radius:9px;background:var(--bg);color:var(--white);border:1px solid #56887d;box-shadow:0 8px 30px #0004;font-size:15px;pointer-events:none}
