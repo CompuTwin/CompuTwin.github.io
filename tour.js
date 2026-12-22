@@ -54,9 +54,12 @@ const copyStatus = document.querySelector('.copy-status')
 let resetCopy
 
 document.querySelectorAll('[data-copy-step]').forEach(button => {
-  const step = button.closest('.step')
-  const source = step.querySelector('.prompt-text, code')
+  const source = button.dataset.copyStep
+    ? document.getElementById(button.dataset.copyStep)
+    : button.closest('.step').querySelector('.prompt-text, code')
+  const preview = source.closest('details')
   const label = button.querySelector('span')
+  const originalLabel = label.textContent
   const isPrompt = source.classList.contains('prompt-text')
   const item = isPrompt ? 'Prompt' : 'Command'
 
@@ -66,9 +69,18 @@ document.querySelectorAll('[data-copy-step]').forEach(button => {
       resetCopy?.()
       button.dataset.state = 'copied'
       label.textContent = 'Copied'
-      copyStatus.textContent = item + ' copied.'
+      if (preview) copyStatus.classList.add('agent')
+      copyStatus.textContent = preview
+        ? 'Prompt copied. Paste into Codex in your project folder.'
+        : item + ' copied.'
     } catch {
       resetCopy?.()
+      if (preview) {
+        preview.open = true
+        source.scrollTop = 0
+        source.focus({ preventScroll: true })
+        source.scrollIntoView({ block: 'nearest' })
+      }
       const selection = window.getSelection()
       const range = document.createRange()
       range.selectNodeContents(source)
@@ -83,8 +95,8 @@ document.querySelectorAll('[data-copy-step]').forEach(button => {
     resetCopy = () => {
       clearTimeout(timer)
       delete button.dataset.state
-      label.textContent = 'Copy'
-      copyStatus.classList.remove('manual')
+      label.textContent = originalLabel
+      copyStatus.classList.remove('manual', 'agent')
       copyStatus.textContent = ''
     }
   })

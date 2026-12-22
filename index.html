@@ -19,8 +19,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/style.css?v=start3">
 <link rel="preload" href="/media/chassis.webp" as="image" fetchpriority="high">
-<script defer src="/tour.js?v=start3"></script>
-<link rel="stylesheet" href="/hardware/start.css?v=start3">
+<script defer src="/tour.js?v=agent1"></script>
+<link rel="stylesheet" href="/hardware/start.css?v=agent1">
 <link rel="stylesheet" href="/film.css?v=start3">
 <script defer src="/film.js?v=stories1"></script>
 </head>
@@ -49,6 +49,26 @@
         <h1>Your agent knows the code.<br><em>Show it the hardware.</em></h1>
         <p>CompuTwin gives coding agents a shared model of your hardware. They can trace a signal on a board, spot false sharing or check which GPUs share a network.</p>
         <div class="hero-install">
+          <div class="agent-actions">
+            <button class="agent-copy" type="button" data-copy-step="agent-prompt" aria-label="Copy for agent" title="Copy a prompt to install CompuTwin, model this machine and optimize your project"><span>Copy for agent</span></button>
+            <details>
+              <summary>Preview prompt</summary>
+              <div class="agent-preview">
+                <strong>Paste into Codex in your project folder</strong>
+                <pre class="prompt-text" id="agent-prompt" tabindex="0">Use CompuTwin to optimize a real bottleneck in this project for my machine. Follow the project’s instructions and preserve my existing changes. If you’re in a remote sandbox, confirm the target machine first.
+
+1. Check `computwin --version` and `computwin import local --help`. Reuse a compatible CLI. If it’s missing on Apple silicon with macOS 14+ and Homebrew, run `brew install computwin/tap/computwin`. For Linux, missing prerequisites or an older CLI, follow https://computwin.org/computwin/learning/setup/ and verify the installation.
+
+2. From the project root, reuse `my-computer/host.graph` if it’s current for this machine. Otherwise run `computwin import local` once. If my-computer already exists, pass a fresh directory name to that command and use the resulting host.graph below. Keep the model and its trust files together, local and out of Git.
+
+3. Run `computwin target brief my-computer/host.graph` with the chosen path. Profile a representative workload and measure a baseline before editing. Use a reported fact, such as cache line size or which cores share a cache, to guide one focused code change. Leave unknown hardware details unknown.
+
+4. Repeat the same benchmark before and after with identical inputs and settings. Run relevant tests and check that results match. Keep the change only if it’s correct and the gain exceeds run-to-run noise. Otherwise undo only your own experiment.
+
+Report the model path, hardware evidence, changed files, test results and measurements, including any tradeoffs.</pre>
+              </div>
+            </details>
+          </div>
           <div class="cmd step">
             <div><span>Install CompuTwin</span><button type="button" aria-label="Copy Homebrew install command" data-copy-step><span>Copy</span></button></div>
             <pre><code>brew install computwin/tap/computwin</code></pre>
